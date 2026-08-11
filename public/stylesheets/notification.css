@@ -1,0 +1,1023 @@
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+
+/* =========================================================
+   LIGHT THEME VARIABLES
+========================================================= */
+
+:root {
+
+    --bg-color: #f7f8fc;
+
+    --surface-color: #ffffff;
+
+    --surface-secondary: #fafbff;
+
+    --border-color: #dfe3ec;
+
+    --border-light: #edf0f4;
+
+    --text-primary: #171827;
+
+    --text-secondary: #667085;
+
+    --text-muted: #8b93a3;
+
+    --logo-color: #6d5dfc;
+
+    --primary-color: #6d5dfc;
+
+    --primary-hover: #5b4ce6;
+
+    --notification-bg: #f4f2ff;
+
+    --notification-border: #6d5dfc;
+
+    --notification-icon-bg: #e9e5ff;
+
+    --notification-icon-text: #6d5dfc;
+
+    --button-text: #ffffff;
+
+    --accept-bg: #16a34a;
+
+    --accept-hover: #15803d;
+
+    --reject-bg: #dc2626;
+
+    --reject-hover: #b91c1c;
+
+    --shadow: 0 8px 25px rgba(30, 25, 70, 0.07);
+}
+
+
+/* =========================================================
+   DARK THEME VARIABLES
+   NAVY + LAVENDER
+========================================================= */
+
+body.dark-mode {
+
+    --bg-color: #0b1120;
+
+    --surface-color: #151d32;
+
+    --surface-secondary: #1b243b;
+
+    --border-color: #2b3652;
+
+    --border-light: #35415e;
+
+    --text-primary: #f5f3ff;
+
+    --text-secondary: #b8b5c9;
+
+    --text-muted: #85829a;
+
+    --logo-color: #c9b8ff;
+
+    --primary-color: #7c8cff;
+
+    --primary-hover: #6574e8;
+
+    --notification-bg: #202943;
+
+    --notification-border: #7c8cff;
+
+    --notification-icon-bg: #292d50;
+
+    --notification-icon-text: #c9b8ff;
+
+    --button-text: #ffffff;
+
+    --accept-bg: #22a05a;
+
+    --accept-hover: #1c874b;
+
+    --reject-bg: #dc4545;
+
+    --reject-hover: #bd3636;
+
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+
+/* =========================================================
+   BODY
+========================================================= */
+
+body {
+
+    min-height: 100vh;
+
+    background: var(--bg-color);
+
+    color: var(--text-primary);
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease;
+}
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar {
+
+    width: 100%;
+
+    height: 72px;
+
+    background: var(--surface-color);
+
+    border-bottom: 1px solid var(--border-color);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 55px;
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease;
+}
+
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+.logo {
+
+    text-decoration: none;
+
+    color: var(--logo-color);
+
+    font-size: 25px;
+
+    font-weight: 700;
+
+    letter-spacing: -0.6px;
+
+    transition: color 0.25s ease;
+}
+
+
+/* =========================================================
+   SUCCESS MESSAGE
+========================================================= */
+
+.sucess_msg {
+    position: fixed;
+
+    top: 82px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    z-index: 1000;
+
+    min-width: 320px;
+
+    padding: 12px 25px;
+
+    background: #ecfdf5;
+
+    color: #047857;
+
+    border: 1px solid #a7f3d0;
+
+    border-left: 4px solid #10b981;
+
+    border-radius: 7px;
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    text-align: center;
+
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+
+/* =========================================================
+   ERROR MESSAGE
+========================================================= */
+
+.error_msg {
+    position: fixed;
+
+    top: 82px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    z-index: 1000;
+
+    min-width: 320px;
+
+    padding: 12px 25px;
+
+    background: #fef2f2;
+
+    color: #b91c1c;
+
+    border: 1px solid #fecaca;
+
+    border-left: 4px solid #ef4444;
+
+    border-radius: 7px;
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    text-align: center;
+
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+
+
+/* =========================================================
+   THEME TOGGLE
+========================================================= */
+
+.theme-toggle {
+
+    width: 40px;
+
+    height: 40px;
+
+    border-radius: 50%;
+
+    border: 1px solid var(--border-color);
+
+    background: var(--surface-secondary);
+
+    color: var(--text-primary);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    cursor: pointer;
+
+    font-size: 17px;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+.theme-toggle:hover {
+
+    background: var(--notification-icon-bg);
+
+    border-color: var(--primary-color);
+
+    transform: translateY(-1px);
+}
+
+
+.theme-toggle:active {
+
+    transform: translateY(0);
+}
+
+
+/* =========================================================
+   MAIN CONTAINER
+========================================================= */
+
+.notification-container {
+
+    width: 900px;
+
+    max-width: calc(100% - 40px);
+
+    margin: 35px auto 60px;
+}
+
+
+/* =========================================================
+   BREADCRUMB
+========================================================= */
+
+.breadcrumb {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    margin-bottom: 24px;
+
+    font-size: 13px;
+
+    color: var(--text-muted);
+}
+
+
+.breadcrumb a {
+
+    text-decoration: none;
+
+    color: var(--primary-color);
+
+    font-weight: 600;
+}
+
+
+.breadcrumb a:hover {
+
+    color: var(--primary-hover);
+}
+
+
+.breadcrumb .current {
+
+    color: var(--text-secondary);
+}
+
+
+/* =========================================================
+   PAGE HEADER
+========================================================= */
+
+.page-header {
+
+    margin-bottom: 22px;
+}
+
+
+.page-header h1 {
+
+    font-size: 26px;
+
+    line-height: 1.3;
+
+    font-weight: 600;
+
+    color: var(--text-primary);
+
+    margin-bottom: 6px;
+}
+
+
+.page-header p {
+
+    font-size: 13px;
+
+    line-height: 1.6;
+
+    color: var(--text-secondary);
+}
+
+
+/* =========================================================
+   NOTIFICATION CARD
+========================================================= */
+
+.notification-card {
+
+    width: 100%;
+
+    background: var(--surface-color);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    box-shadow: var(--shadow);
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+/* =========================================================
+   NOTIFICATION ITEM
+========================================================= */
+
+.notification-item {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 17px;
+
+    min-height: 145px;
+
+    padding: 24px 25px;
+
+    border-bottom: 1px solid var(--border-light);
+
+    background: var(--surface-color);
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+
+.notification-item:last-child {
+
+    border-bottom: none;
+}
+
+
+.notification-item:hover {
+
+    background: var(--surface-secondary);
+}
+
+
+/* =========================================================
+   UNREAD NOTIFICATION
+========================================================= */
+
+.notification-item.unread {
+
+    background: var(--notification-bg);
+
+    border-left: 4px solid var(--notification-border);
+}
+
+
+.notification-item.unread:hover {
+
+    background: var(--notification-bg);
+}
+
+
+/* =========================================================
+   NOTIFICATION ICON
+========================================================= */
+
+.notification-icon {
+
+    width: 42px;
+
+    height: 42px;
+
+    min-width: 42px;
+
+    border-radius: 10px;
+
+    background: var(--notification-icon-bg);
+
+    color: var(--notification-icon-text);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    border: 1px solid var(--notification-border);
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+
+/* =========================================================
+   NOTIFICATION CONTENT
+========================================================= */
+
+.notification-content {
+
+    min-width: 0;
+
+    padding-right: 30px;
+
+    flex: 1;
+}
+
+
+/* =========================================================
+   NOTIFICATION TITLE
+========================================================= */
+
+.notification-content h3 {
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    font-weight: 600;
+
+    color: var(--text-primary);
+
+    margin-bottom: 5px;
+}
+
+
+/* =========================================================
+   NOTIFICATION MESSAGE
+========================================================= */
+
+.notification-content p {
+
+    font-size: 13px;
+
+    line-height: 1.65;
+
+    color: var(--text-secondary);
+
+    max-width: 680px;
+}
+
+
+/* =========================================================
+   NOTIFICATION TIME
+========================================================= */
+
+.notification-time {
+
+    display: block;
+
+    margin-top: 8px;
+
+    font-size: 11px;
+
+    line-height: 1.4;
+
+    color: var(--text-muted);
+
+    font-weight: 500;
+}
+
+
+/* =========================================================
+   ACTION BUTTON CONTAINER
+========================================================= */
+
+.notification-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    margin-top: 16px;
+
+    flex-wrap: wrap;
+}
+
+
+/* =========================================================
+   COMMON ACTION BUTTON
+========================================================= */
+
+.notification-actions a {
+
+    text-decoration: none;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: 34px;
+
+    padding: 7px 15px;
+
+    border-radius: 7px;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.15s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.notification-actions a:hover {
+
+    transform: translateY(-1px);
+}
+
+
+.notification-actions a:active {
+
+    transform: translateY(0);
+}
+
+
+
+
+
+/* =========================================================
+   VIEW REQUEST BUTTON
+========================================================= */
+
+.view-btn {
+
+    background: var(--primary-color);
+
+    color: var(--button-text);
+
+    border: 1px solid var(--primary-color);
+
+    box-shadow:
+        0 3px 8px rgba(109, 93, 252, 0.18);
+}
+
+
+.view-btn:hover {
+
+    background: var(--primary-hover);
+
+    border-color: var(--primary-hover);
+}
+
+
+/* =========================================================
+   UNREAD DOT
+========================================================= */
+
+.unread-dot {
+
+    position: absolute;
+
+    top: 25px;
+
+    right: 24px;
+
+    width: 9px;
+
+    height: 9px;
+
+    border-radius: 50%;
+
+    background: var(--primary-color);
+
+    box-shadow:
+        0 0 0 3px rgba(109, 93, 252, 0.15);
+}
+
+
+/* =========================================================
+   EMPTY NOTIFICATION STATE
+========================================================= */
+
+.empty-notifications {
+
+    width: 100%;
+
+    min-height: 260px;
+
+    background: var(--surface-color);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 12px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 35px;
+
+    box-shadow: var(--shadow);
+}
+
+
+/* =========================================================
+   EMPTY ICON
+========================================================= */
+
+.empty-icon {
+
+    width: 50px;
+
+    height: 50px;
+
+    border-radius: 50%;
+
+    background: var(--notification-icon-bg);
+
+    color: var(--notification-icon-text);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 18px;
+
+    font-weight: 600;
+
+    margin-bottom: 15px;
+
+    border: 1px solid var(--notification-border);
+}
+
+
+/* =========================================================
+   EMPTY TITLE
+========================================================= */
+
+.empty-notifications h2 {
+
+    font-size: 17px;
+
+    font-weight: 600;
+
+    color: var(--text-primary);
+
+    margin-bottom: 6px;
+}
+
+
+/* =========================================================
+   EMPTY DESCRIPTION
+========================================================= */
+
+.empty-notifications p {
+
+    font-size: 13px;
+
+    color: var(--text-secondary);
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .notification-container {
+
+        width: 100%;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .navbar {
+
+        height: 68px;
+
+        padding: 0 20px;
+    }
+
+
+    .logo {
+
+        font-size: 23px;
+    }
+
+
+    .theme-toggle {
+
+        width: 37px;
+
+        height: 37px;
+
+        font-size: 15px;
+    }
+
+
+    .notification-container {
+
+        max-width: calc(100% - 24px);
+
+        margin: 22px auto 40px;
+    }
+
+
+    .breadcrumb {
+
+        font-size: 11px;
+
+        gap: 6px;
+
+        margin-bottom: 18px;
+    }
+
+
+    .page-header {
+
+        margin-bottom: 18px;
+    }
+
+
+    .page-header h1 {
+
+        font-size: 22px;
+    }
+
+
+    .page-header p {
+
+        font-size: 12px;
+    }
+
+
+    .notification-card {
+
+        border-radius: 10px;
+    }
+
+
+    .notification-item {
+
+        gap: 12px;
+
+        min-height: 120px;
+
+        padding: 18px 17px;
+    }
+
+
+    .notification-item.unread {
+
+        border-left-width: 3px;
+    }
+
+
+    .notification-icon {
+
+        width: 38px;
+
+        height: 38px;
+
+        min-width: 38px;
+
+        border-radius: 9px;
+
+        font-size: 14px;
+    }
+
+
+    .notification-content {
+
+        padding-right: 12px;
+    }
+
+
+    .notification-content h3 {
+
+        font-size: 13px;
+    }
+
+
+    .notification-content p {
+
+        font-size: 12px;
+
+        line-height: 1.6;
+    }
+
+
+    .notification-time {
+
+        font-size: 10px;
+
+        margin-top: 7px;
+    }
+
+
+    .notification-actions {
+
+        gap: 7px;
+
+        margin-top: 13px;
+    }
+
+
+    .notification-actions a {
+
+        min-height: 31px;
+
+        padding: 6px 11px;
+
+        font-size: 10px;
+
+        border-radius: 6px;
+    }
+
+
+    .unread-dot {
+
+        top: 20px;
+
+        right: 15px;
+
+        width: 7px;
+
+        height: 7px;
+    }
+}
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+========================================================= */
+
+@media (max-width: 400px) {
+
+    .notification-container {
+
+        max-width: calc(100% - 20px);
+    }
+
+
+    .notification-item {
+
+        padding: 16px 14px;
+
+        gap: 10px;
+    }
+
+
+    .notification-icon {
+
+        width: 35px;
+
+        height: 35px;
+
+        min-width: 35px;
+    }
+
+
+    .notification-content h3 {
+
+        font-size: 12px;
+    }
+
+
+    .notification-content p {
+
+        font-size: 11px;
+    }
+
+
+    .notification-actions {
+
+        gap: 6px;
+    }
+
+
+    .notification-actions a {
+
+        padding: 5px 9px;
+
+        font-size: 9px;
+    }
+}

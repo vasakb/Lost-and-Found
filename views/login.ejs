@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lost&Found | Login</title>
+
+    <link rel="stylesheet" href="/stylesheets/login.css">
+
+    <!-- Poppins -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav>
+
+        <!-- LOGO -->
+
+        <a href="/" class="logo">
+            Lost&Found
+        </a>
+
+
+        <!-- NAVIGATION -->
+
+        <div class="nav-links">
+
+            <a href="/">Home</a>
+
+            <a href="/browse">Browse</a>
+
+            <a href="/about">About Us</a>
+
+            <a href="/contact">Contact</a>
+
+        </div>
+
+    </nav>
+
+    <% if(error && error.length>0){ %>
+        <div class="error_msg">
+            <%=error%>
+        </div>
+    <% }%>
+
+
+    <!-- ================= LOGIN CONTAINER ================= -->
+
+    <main class="login-container">
+
+
+        <!-- ================= LEFT ILLUSTRATION ================= -->
+
+        <div class="illustration-section">
+
+            <img
+                src="/images/uploads/login.png"
+                alt="Login illustration"
+            >
+
+        </div>
+
+
+
+        <!-- ================= LOGIN CARD ================= -->
+
+        <div class="login-card">
+
+
+            <!-- HEADING -->
+
+            <div class="form-heading">
+
+                <h1>Welcome Back!</h1>
+
+                <p>Login to your account</p>
+
+            </div>
+
+
+
+            <!-- LOGIN FORM -->
+
+            <form action="/users/loginuser" method="POST">
+
+
+                <!-- EMAIL -->
+
+                <div class="input-group">
+
+                    <label for="email">
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- PASSWORD -->
+
+                <div class="input-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <div class="password-box">
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            required
+                        >
+
+                        <span class="password-icon">
+                            ◉
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- FORGOT PASSWORD -->
+
+                <div class="forgot-password">
+
+                    <a href="/forgotpassword">
+                        Forgot Password?
+                    </a>
+
+                </div>
+
+
+
+                <!-- LOGIN BUTTON -->
+
+                <button
+                    type="submit"
+                    class="login-btn">
+                    Login
+                </button>
+
+
+            </form>
+
+
+
+            <!-- REGISTER LINK -->
+
+            <p class="register-text">
+
+                Don't have an account?
+
+                <a href="/createaccount">
+                     create account
+                </a>
+
+            </p>
+
+
+        </div>
+
+    </main>
+
+
+</body>
+
+</html>

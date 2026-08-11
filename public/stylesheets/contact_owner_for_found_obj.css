@@ -1,0 +1,921 @@
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+
+/* =========================================================
+   BODY
+========================================================= */
+
+body {
+    min-height: 100vh;
+
+    color: #172033;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f4f8ff 0%,
+            #ffffff 48%,
+            #eef7ff 100%
+        );
+}
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar {
+    width: 100%;
+    height: 74px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 58px;
+
+    background: rgba(255, 255, 255, 0.94);
+
+    border-bottom: 1px solid #dfe7f2;
+
+    position: relative;
+    z-index: 10;
+}
+
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+.logo {
+    text-decoration: none;
+
+    color: #2563eb;
+
+    font-size: 25px;
+    font-weight: 700;
+
+    letter-spacing: -0.7px;
+}
+
+/* =========================================================
+   SUCCESS MESSAGE
+========================================================= */
+
+.sucess_msg {
+    position: fixed;
+
+    top: 82px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    z-index: 1000;
+
+    min-width: 320px;
+
+    padding: 12px 25px;
+
+    background: #ecfdf5;
+
+    color: #047857;
+
+    border: 1px solid #a7f3d0;
+
+    border-left: 4px solid #10b981;
+
+    border-radius: 7px;
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    text-align: center;
+
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+
+
+/* =========================================================
+   MAIN CONTAINER
+========================================================= */
+
+.contact-container {
+    width: 1080px;
+    max-width: calc(100% - 40px);
+
+    margin: 34px auto 60px;
+}
+
+
+/* =========================================================
+   BREADCRUMB
+========================================================= */
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    margin-bottom: 20px;
+
+    font-size: 13px;
+
+    color: #8a96a8;
+}
+
+
+.breadcrumb a {
+    text-decoration: none;
+
+    color: #2563eb;
+
+    font-weight: 500;
+
+    transition: color 0.2s ease;
+}
+
+
+.breadcrumb a:hover {
+    color: #1d4ed8;
+}
+
+
+.breadcrumb span:last-child {
+    color: #667085;
+
+    font-weight: 400;
+}
+
+
+/* =========================================================
+   MAIN CONTACT CARD
+========================================================= */
+
+.contact-card {
+    position: relative;
+
+    overflow: hidden;
+
+    background: rgba(255, 255, 255, 0.96);
+
+    border: 1px solid #dce5f1;
+
+    border-radius: 18px;
+
+    padding: 42px 48px 45px;
+
+    box-shadow:
+        0 18px 45px rgba(30, 64, 175, 0.07);
+}
+
+
+/* Decorative blue glow */
+
+.contact-card::before {
+    content: "";
+
+    position: absolute;
+
+    width: 260px;
+    height: 260px;
+
+    border-radius: 50%;
+
+    background: #edf5ff;
+
+    top: -150px;
+    right: -100px;
+
+    pointer-events: none;
+}
+
+
+/* Small decorative glow */
+
+.contact-card::after {
+    content: "";
+
+    position: absolute;
+
+    width: 130px;
+    height: 130px;
+
+    border-radius: 50%;
+
+    background: #f1f8ff;
+
+    bottom: -80px;
+    left: -50px;
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   CONTACT HEADER
+========================================================= */
+
+.contact-header {
+    position: relative;
+    z-index: 2;
+
+    padding-bottom: 30px;
+
+    border-bottom: 1px solid #e8eef6;
+}
+
+
+/* =========================================================
+   PAGE LABEL
+========================================================= */
+
+.page-label {
+    display: inline-flex;
+
+    align-items: center;
+
+    padding: 9px 17px;
+
+    border-radius: 30px;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.7px;
+}
+
+
+/* =========================================================
+   FOUND LABEL
+========================================================= */
+
+.found-label {
+    color: #167a65;
+
+    background: #eafaf5;
+
+    border: 1px solid #c8eee3;
+}
+
+
+/* =========================================================
+   HEADER TITLE
+========================================================= */
+
+.contact-header h1 {
+    margin-top: 18px;
+
+    color: #172033;
+
+    font-size: 40px;
+
+    line-height: 1.2;
+
+    font-weight: 700;
+
+    letter-spacing: -1px;
+}
+
+
+/* =========================================================
+   HEADER DESCRIPTION
+========================================================= */
+
+.contact-header p {
+    max-width: 720px;
+
+    margin-top: 12px;
+
+    color: #69758a;
+
+    font-size: 15px;
+
+    line-height: 1.7;
+
+    font-weight: 400;
+}
+
+
+/* =========================================================
+   ITEM SUMMARY
+========================================================= */
+
+.item-summary {
+    position: relative;
+    z-index: 2;
+
+    display: grid;
+
+    grid-template-columns: 145px minmax(0, 1fr);
+
+    gap: 24px;
+
+    align-items: center;
+
+    margin-top: 30px;
+
+    padding: 20px;
+
+    background: #f7faff;
+
+    border: 1px solid #e1eaf5;
+
+    border-radius: 13px;
+}
+
+
+/* =========================================================
+   ITEM IMAGE
+========================================================= */
+
+.item-image {
+    width: 145px;
+    height: 125px;
+
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #ffffff;
+
+    border: 1px solid #dce5ef;
+
+    border-radius: 10px;
+}
+
+
+.item-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+}
+
+
+/* =========================================================
+   ITEM INFORMATION
+========================================================= */
+
+.item-info {
+    min-width: 0;
+}
+
+
+.item-info h2 {
+    margin-bottom: 10px;
+
+    color: #172033;
+
+    font-size: 20px;
+
+    line-height: 1.35;
+
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+
+.item-info p {
+    margin-bottom: 6px;
+
+    color: #687589;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+}
+
+
+.item-info p span {
+    color: #354257;
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   FOUND STATUS
+========================================================= */
+
+.status.found {
+    display: inline-flex;
+
+    margin-top: 8px;
+
+    padding: 6px 13px;
+
+    border-radius: 7px;
+
+    background: #eafaf5;
+
+    color: #16816b;
+
+    border: 1px solid #c9eee4;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.3px;
+}
+
+
+/* =========================================================
+   CONTACT FORM
+========================================================= */
+
+.contact-form {
+    position: relative;
+    z-index: 2;
+
+    margin-top: 32px;
+}
+
+
+/* =========================================================
+   FORM GROUP
+========================================================= */
+
+.form-group {
+    margin-bottom: 23px;
+}
+
+
+/* =========================================================
+   LABEL
+========================================================= */
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 9px;
+
+    color: #27344a;
+
+    font-size: 13px;
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   TEXT INPUT
+========================================================= */
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+
+    border: 1px solid #d7e0eb;
+
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    color: #263247;
+
+    font-size: 13px;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+
+.form-group input {
+    height: 47px;
+
+    padding: 0 15px;
+}
+
+
+.form-group textarea {
+    min-height: 135px;
+
+    padding: 14px 15px;
+
+    resize: vertical;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   PLACEHOLDER
+========================================================= */
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #a0aaba;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   INPUT FOCUS
+========================================================= */
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #4f8df7;
+
+    background: #fbfdff;
+
+    box-shadow:
+        0 0 0 3px rgba(37, 99, 235, 0.09);
+}
+
+
+/* =========================================================
+   FORM ACTIONS
+========================================================= */
+
+.form-actions {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 12px;
+
+    margin-top: 28px;
+
+    padding-top: 24px;
+
+    border-top: 1px solid #e8eef5;
+}
+
+
+/* =========================================================
+   CANCEL BUTTON
+========================================================= */
+
+.cancel-btn {
+    height: 45px;
+
+    min-width: 105px;
+
+    padding: 0 22px;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    text-decoration: none;
+
+    border: 1px solid #d4dce7;
+
+    border-radius: 8px;
+
+    background: #ffffff;
+
+    color: #465267;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+.cancel-btn:hover {
+    background: #f7f9fc;
+
+    border-color: #c4cfdd;
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   SEND MESSAGE BUTTON
+========================================================= */
+
+.send-btn {
+    height: 45px;
+
+    min-width: 145px;
+
+    padding: 0 24px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #3b82f6
+        );
+
+    color: #ffffff;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 6px 16px rgba(37, 99, 235, 0.18);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+
+.send-btn:hover {
+    background:
+        linear-gradient(
+            135deg,
+            #1d4ed8,
+            #2563eb
+        );
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 9px 20px rgba(37, 99, 235, 0.23);
+}
+
+
+.send-btn:active {
+    transform: translateY(0);
+
+    box-shadow:
+        0 5px 12px rgba(37, 99, 235, 0.15);
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        padding: 0 35px;
+    }
+
+
+    .contact-container {
+        max-width: calc(100% - 30px);
+
+        margin-top: 28px;
+    }
+
+
+    .contact-card {
+        padding: 35px;
+    }
+
+
+    .contact-header h1 {
+        font-size: 34px;
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        height: 68px;
+
+        padding: 0 20px;
+    }
+
+
+    .logo {
+        font-size: 23px;
+    }
+
+
+    .contact-container {
+        width: 100%;
+
+        max-width: calc(100% - 24px);
+
+        margin: 20px auto 35px;
+    }
+
+
+    .breadcrumb {
+        font-size: 11px;
+
+        gap: 6px;
+
+        margin-bottom: 15px;
+
+        white-space: nowrap;
+
+        overflow: hidden;
+    }
+
+
+    .contact-card {
+        padding: 25px 20px 28px;
+
+        border-radius: 14px;
+    }
+
+
+    .contact-header {
+        padding-bottom: 24px;
+    }
+
+
+    .page-label {
+        padding: 8px 14px;
+
+        font-size: 11px;
+    }
+
+
+    .contact-header h1 {
+        margin-top: 15px;
+
+        font-size: 28px;
+
+        letter-spacing: -0.5px;
+    }
+
+
+    .contact-header p {
+        margin-top: 10px;
+
+        font-size: 13px;
+
+        line-height: 1.65;
+    }
+
+
+    .item-summary {
+        grid-template-columns: 95px minmax(0, 1fr);
+
+        gap: 15px;
+
+        padding: 14px;
+
+        margin-top: 24px;
+    }
+
+
+    .item-image {
+        width: 95px;
+
+        height: 95px;
+    }
+
+
+    .item-info h2 {
+        font-size: 16px;
+
+        margin-bottom: 8px;
+    }
+
+
+    .item-info p {
+        font-size: 11px;
+
+        margin-bottom: 5px;
+    }
+
+
+    .status.found {
+        font-size: 10px;
+
+        padding: 5px 10px;
+    }
+
+
+    .contact-form {
+        margin-top: 25px;
+    }
+
+
+    .form-group {
+        margin-bottom: 19px;
+    }
+
+
+    .form-group label {
+        font-size: 12px;
+
+        margin-bottom: 7px;
+    }
+
+
+    .form-group input {
+        height: 44px;
+
+        font-size: 12px;
+    }
+
+
+    .form-group textarea {
+        min-height: 120px;
+
+        font-size: 12px;
+    }
+
+
+    .form-actions {
+        flex-direction: column-reverse;
+
+        width: 100%;
+
+        gap: 9px;
+
+        margin-top: 22px;
+
+        padding-top: 20px;
+    }
+
+
+    .cancel-btn,
+    .send-btn {
+        width: 100%;
+
+        height: 44px;
+    }
+
+}
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+========================================================= */
+
+@media (max-width: 400px) {
+
+    .contact-card {
+        padding: 22px 16px 25px;
+    }
+
+
+    .contact-header h1 {
+        font-size: 25px;
+    }
+
+
+    .item-summary {
+        grid-template-columns: 82px minmax(0, 1fr);
+
+        gap: 12px;
+
+        padding: 12px;
+    }
+
+
+    .item-image {
+        width: 82px;
+
+        height: 82px;
+    }
+
+
+    .item-info h2 {
+        font-size: 15px;
+    }
+
+
+    .item-info p {
+        font-size: 10px;
+    }
+
+}

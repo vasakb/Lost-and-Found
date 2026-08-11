@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Lost&Found | <%= post.title %>
+    </title>
+
+    <link rel="stylesheet" href="/stylesheets/postdetails.css">
+
+    
+    <!-- Poppins -->
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+
+    <nav class="navbar">
+
+        <a href="/" class="logo">
+            Lost&Found
+        </a>
+
+    </nav>
+
+
+
+    <!-- =========================
+         MAIN
+    ========================== -->
+
+    <main class="details-container">
+
+        <!-- post:{
+            _id:"-----",
+            type:"----",
+            title:"----" 
+            etc... 
+        }
+        is available-->
+
+        <div class="breadcrumb">
+
+            <a href="/dashboard">
+                Home
+            </a>
+
+            <span>/</span>
+
+            <a href="/posts">
+                All Posts
+            </a>
+
+            <span>/</span>
+
+            <span class="current">
+                <%= post.title %>
+            </span>
+
+        </div>
+
+
+
+        <!-- =========================
+             POST CARD
+        ========================== -->
+
+        <section class="post-details-card">
+
+
+            <!-- =========================
+                 LEFT SIDE
+            ========================== -->
+
+            <div class="image-section">
+
+
+                <!-- MAIN IMAGE -->
+
+                <div class="main-image-box">
+
+                    <img
+                        src="/images/uploads/<%= post.main_image %>"
+                        alt="<%= post.title %>">
+
+                </div>
+
+
+
+                <!-- =========================
+                     THREE EMPTY BOXES
+                ========================== -->
+
+                <div class="small-boxes">
+
+                    <%if(post.box1_image && post.box1_image.toLowerCase()!=="null"){ %>
+                        <div class="small-box">
+                            <img src="/images/uploads/<%=post.box1_image%>">
+                        </div>
+                    <%}%>
+                    
+
+                    <%if(post.box2_image && post.box2_image.toLowerCase()!=="null"){ %>
+                        <div class="small-box">
+                            <img src="/images/uploads/<%=post.box2_image%>">
+                        </div>
+                    <%}%>
+
+                    <%if(post.box3_image && post.box3_image.toLowerCase()!=="null"){ %>
+                        <div class="small-box">
+                            <img src="/images/uploads/<%=post.box3_image%>">
+                        </div>
+                    <%}%>
+
+                    <%if(post.box4_image && post.box4_image.toLowerCase()!=="null"){ %>
+                        <div class="small-box">
+                            <img src="/images/uploads/<%=post.box4_image%>">
+                        </div>
+                    <%}%>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =========================
+                 RIGHT SIDE
+            ========================== -->
+
+            <div class="details-section">
+
+
+                <!-- =========================
+                     TITLE AREA
+                ========================== -->
+
+                <div class="title-row">
+
+                    <div class="title-content">
+
+                        <h1>
+
+                            <span class="post-type">
+                                <%= post.type %>:
+                            </span>
+
+                            <%= post.title %>
+
+                        </h1>
+
+
+                        <p class="location-top">
+
+                            <%= post.location %>
+
+                        </p>
+
+
+                        <p class="posted-time">
+
+                            Posted recently
+
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- STATUS -->
+
+                    <% if(post.type.toLowerCase() === "lost"){ %>
+
+                        <span class="status lost">
+
+                            Lost
+
+                        </span>
+
+                    <% } %>
+
+
+
+                    <% if(post.type.toLowerCase() === "found"){ %>
+
+                        <span class="status found">
+
+                            Found
+
+                        </span>
+
+                    <% } %>
+
+
+                </div>
+
+
+
+                <!-- =========================
+                     DESCRIPTION
+                ========================== -->
+
+                <div class="description-section">
+
+                    <h3>
+                        Description
+                    </h3>
+
+                    <p>
+                        <%= post.description %>
+                    </p>
+
+                </div>
+
+
+
+                <!-- =========================
+                     INFORMATION
+                ========================== -->
+
+                <div class="information-section">
+
+
+                    <div class="info-row">
+
+                        <span class="info-label">
+                            Contact
+                        </span>
+
+                        <span class="info-value">
+                            <%= post.Contact%>
+                        </span>
+
+                    </div>
+
+
+
+                    <div class="info-row">
+
+                        <span class="info-label">
+                            Date
+                        </span>
+
+                        <span class="info-value">
+
+                            <%= post.date %>
+
+                        </span>
+
+                    </div>
+
+
+
+                    <div class="info-row">
+
+                        <span class="info-label">
+                            Location
+                        </span>
+
+                        <span class="info-value">
+
+                            <%= post.location %>
+
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- =========================
+                     ACTION BUTTONS
+                ========================== -->
+
+                <div class="action-buttons">
+
+                    <a href="/contactowner/<%=post._id%>">
+                        <button type="button" class="contact-btn">
+                            Contact Owner
+                        </button>
+                    </a>
+                    
+
+
+                    <button
+                        type="button"
+                        class="share-btn">
+                        Share
+                    </button>
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+<script src="/javascript/postdetails.js"></script>
+
+</body>
+
+</html>

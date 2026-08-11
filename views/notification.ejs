@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Lost&Found | Notifications</title>
+
+    <link
+        rel="stylesheet"
+        href="/stylesheets/notification.css"
+    >
+
+    <!-- Poppins -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+</head>
+
+
+<body>
+
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+
+    <nav class="navbar">
+
+        <a href="/" class="logo">
+            Lost&Found
+        </a>
+
+        <!-- THEME TOGGLE -->
+
+        <button
+            id="themeToggle"
+            class="theme-toggle"
+            type="button"
+            aria-label="Toggle theme"
+        >
+            🌙
+        </button>
+
+    </nav>
+
+    
+
+    <!-- =========================
+         MAIN
+    ========================== -->
+
+    <main class="notification-container">
+
+
+        <!-- =========================
+             BREADCRUMB
+        ========================== -->
+
+        <div class="breadcrumb">
+
+            <a href="/dashboard">
+                Home
+            </a>
+
+            <span>/</span>
+
+            <span class="current">
+                Notifications
+            </span>
+
+        </div>
+
+
+        <!-- =========================
+             PAGE HEADER
+        ========================== -->
+
+        <div class="page-header">
+
+            <div>
+
+                <h1>
+                    Notifications
+                </h1>
+
+                <p>
+                    Stay updated about your lost and found items.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             NOTIFICATION CARD
+        ========================== -->
+
+        <section class="notification-card">
+
+
+            <% if (notifications && notifications.length > 0) { %>
+
+
+                <% notifications.forEach((notification) => { %>
+
+
+                    <!-- NOTIFICATION ITEM -->
+
+                    <div class="notification-item unread">
+
+
+                        <!-- ICON -->
+
+                        <div class="notification-icon">
+                            !
+                        </div>
+
+
+                        <!-- CONTENT -->
+
+                        <div class="notification-content">
+
+                            <h3>
+                                New message regarding your post
+                            </h3>
+
+                            <p>
+                                <%= notification.notification_msg %>
+                            </p>
+
+                            <span class="notification-time">
+                                Just now
+                            </span>
+
+
+                            <!-- ACTION BUTTONS -->
+
+                            <div class="notification-actions">
+
+                                <a
+                                    href="/notification_details/<%= notification._id %>"
+                                    class="view-btn"
+                                >
+                                    View Request
+                                </a>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- UNREAD DOT -->
+
+                        <span class="unread-dot"></span>
+
+                    </div>
+
+
+                <% }) %>
+
+
+            <% } else { %>
+
+
+                <!-- EMPTY STATE -->
+
+                <div class="empty-notifications">
+
+                    <div class="empty-icon">
+                        ✓
+                    </div>
+
+                    <h2>
+                        You're all caught up
+                    </h2>
+
+                    <p>
+                        You don't have any notifications right now.
+                    </p>
+
+                </div>
+
+
+            <% } %>
+
+
+        </section>
+
+
+    </main>
+
+
+    <!-- =========================
+         THEME TOGGLE SCRIPT
+    ========================== -->
+
+    <script src="/javascript/themeToggle.js"></script>
+
+</body>
+
+</html>

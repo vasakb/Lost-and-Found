@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Lost&Found | Profile</title>
+
+    <link
+        rel="stylesheet"
+        href="/stylesheets/profile.css"
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         NAVBAR
+    ====================================================== -->
+
+    <nav class="navbar">
+
+        <a href="/" class="logo">
+            Lost&Found
+        </a>
+
+
+        <div class="nav-right">
+
+            <!-- THEME -->
+
+            <button
+                type="button"
+                class="theme-toggle"
+                id="themeToggle"
+            >
+                🌙
+            </button>
+
+
+            <!-- NOTIFICATION -->
+
+            <a
+                href="/notification"
+                class="notification-link"
+            >
+                🔔
+            </a>
+
+
+            <!-- PROFILE -->
+
+            <a
+                href="/profile"
+                class="profile-link"
+            >
+
+                <img
+                    src="/images/uploads/<%= user.profilepic %>"
+                    alt="Profile"
+                    class="nav-profile-image"
+                >
+
+            </a>
+
+        </div>
+
+    </nav>
+
+    <%if(sucess && sucess.length>0){%>
+
+        <div class="sucess_msg">
+            <%=sucess[0]%>
+        </div>
+
+    <%}%>
+
+
+    <!-- =====================================================
+         MAIN LAYOUT
+    ====================================================== -->
+
+    <div class="dashboard-layout">
+
+
+        <!-- =================================================
+             SIDEBAR
+        ================================================== -->
+
+        <aside class="sidebar">
+
+
+            <a
+                href="/dashboard"
+                class="sidebar-link"
+            >
+
+                <span class="sidebar-icon">⌂</span>
+
+                <span>Dashboard</span>
+
+            </a>
+
+
+            <a
+                href="/lostitems"
+                class="sidebar-link"
+            >
+
+                <span class="sidebar-icon">◉</span>
+
+                <span>Lost Items</span>
+
+            </a>
+
+
+            <a
+                href="/founditems"
+                class="sidebar-link"
+            >
+
+                <span class="sidebar-icon">◇</span>
+
+                <span>Found Items</span>
+
+            </a>
+
+
+            <a
+                href="/myposts"
+                class="sidebar-link"
+            >
+
+                <span class="sidebar-icon">□</span>
+
+                <span>My Posts</span>
+
+            </a>
+
+            <a
+                href="/profile"
+                class="sidebar-link active"
+            >
+
+                <span class="sidebar-icon">♙</span>
+
+                <span>Profile</span>
+
+            </a>
+
+
+            <a
+                href="/logout"
+                class="sidebar-link logout"
+            >
+
+                <span class="sidebar-icon">↪</span>
+
+                <span>Logout</span>
+
+            </a>
+
+        </aside>
+
+
+
+        <!-- =================================================
+             PROFILE CONTENT
+        ================================================== -->
+
+        <main class="profile-content">
+
+
+            <!-- PAGE HEADER -->
+
+            <div class="page-header">
+
+                <h1>
+                    My Profile
+                </h1>
+
+                <p>
+                    Manage your account information and profile picture.
+                </p>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 PROFILE CARD
+            ================================================== -->
+
+            <div class="profile-card">
+
+
+                <!-- PROFILE IMAGE -->
+
+                <div class="profile-image-section">
+
+                    <div class="profile-image-wrapper">
+
+                        <img
+                            id="profilePreview"
+                            src="/images/uploads/<%=user.profilepic%>"
+                            alt="Profile Image"
+                            class="profile-image"
+                        >
+
+                    </div>
+
+
+                    <label
+                        for="profileImage"
+                        class="change-photo"
+                    >
+                        Change Photo
+                    </label>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     PROFILE FORM
+                ================================================== -->
+
+                <form
+                    action="/profile_update"
+                    method="POST"
+                    enctype="multipart/form-data"
+                    class="profile-form">
+
+
+                    <!-- PROFILE IMAGE -->
+
+                    <div class="form-group">
+
+                        <label for="profileImage">
+                            Profile Image
+                        </label>
+
+                        <input
+                            type="file"
+                            id="profileImage"
+                            name="profileImage"
+                            accept="image/*"
+                        >
+
+                        <small>
+                            JPG, JPEG, PNG or WEBP. Choose a clear profile picture.
+                        </small>
+
+                    </div>
+
+
+
+                    <!-- FULL NAME -->
+
+                    <div class="form-group">
+
+                        <label for="fullname">
+                            Full Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="fullname"
+                            name="fullname"
+                            value="<%= user.fullname %>"
+                            placeholder="Enter your full name"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <!-- EMAIL -->
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            value="<%= user.email %>"
+                            placeholder="Enter your email"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <!-- ACTIONS -->
+                    
+                    <div class="form-actions">
+
+                        <button
+                            type="submit"
+                            class="save-btn">
+                            Save Changes
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+        </main>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         IMAGE PREVIEW
+    ====================================================== -->
+
+    <script>
+
+        const profileInput =
+            document.getElementById("profileImage");
+
+        const profilePreview =
+            document.getElementById("profilePreview");
+
+
+        profileInput.addEventListener("change", function () {
+
+            const file = this.files[0];
+
+            if (file) {
+
+                profilePreview.src =
+                    URL.createObjectURL(file);
+
+            }
+
+        });
+
+    </script>
+
+
+
+    <!-- =====================================================
+         THEME
+    ====================================================== -->
+
+    <script src="/javascript/themeToggle.js"></script>
+
+
+</body>
+
+</html>

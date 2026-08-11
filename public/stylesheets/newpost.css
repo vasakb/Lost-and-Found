@@ -1,0 +1,1151 @@
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+
+/* =========================================================
+   BODY
+========================================================= */
+
+body {
+    min-height: 100vh;
+
+    background: #f7f9fc;
+
+    color: #111827;
+}
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+nav {
+    width: 100%;
+    height: 72px;
+
+    background: #ffffff;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 55px;
+}
+
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+.logo {
+    text-decoration: none;
+
+    color: #2563eb;
+
+    font-size: 25px;
+
+    font-weight: 700;
+
+    letter-spacing: -0.5px;
+}
+
+
+/* =========================================================
+   SUCCESS MESSAGE
+========================================================= */
+
+.sucess_msg {
+    position: fixed;
+
+    top: 82px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    z-index: 1000;
+
+    min-width: 320px;
+
+    padding: 12px 25px;
+
+    background: #ecfdf5;
+
+    color: #047857;
+
+    border: 1px solid #a7f3d0;
+
+    border-left: 4px solid #10b981;
+
+    border-radius: 7px;
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    text-align: center;
+
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+
+/* =========================================================
+   ERROR MESSAGE
+========================================================= */
+
+.error_msg {
+    position: fixed;
+
+    top: 82px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    z-index: 1000;
+
+    min-width: 320px;
+
+    padding: 12px 25px;
+
+    background: #fef2f2;
+
+    color: #b91c1c;
+
+    border: 1px solid #fecaca;
+
+    border-left: 4px solid #ef4444;
+
+    border-radius: 7px;
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    text-align: center;
+
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+
+/* =========================================================
+   MAIN CONTAINER
+========================================================= */
+
+.newpost-container {
+    width: 1080px;
+
+    max-width: calc(100% - 40px);
+
+    margin: 32px auto 50px;
+
+    padding: 34px 42px 38px;
+
+    background: #ffffff;
+
+    border: 1px solid #e3e7ee;
+
+    border-radius: 14px;
+
+    box-shadow:
+        0 10px 30px rgba(15, 23, 42, 0.05);
+}
+
+
+/* =========================================================
+   FORM HEADING
+========================================================= */
+
+.form-heading {
+    margin-bottom: 32px;
+}
+
+
+.form-heading h1 {
+    font-size: 29px;
+
+    line-height: 1.25;
+
+    font-weight: 700;
+
+    color: #111827;
+
+    margin-bottom: 6px;
+}
+
+
+.form-heading p {
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    color: #6b7280;
+}
+
+
+/* =========================================================
+   COMMON FORM ROW
+========================================================= */
+
+.form-row {
+    display: grid;
+
+    grid-template-columns: 115px minmax(0, 1fr);
+
+    column-gap: 20px;
+
+    align-items: center;
+
+    margin-bottom: 18px;
+
+    width: 100%;
+}
+
+
+/* =========================================================
+   FIELD LABEL
+========================================================= */
+
+.field-label {
+    font-size: 14px;
+
+    font-weight: 600;
+
+    color: #374151;
+
+    line-height: 1.4;
+}
+
+
+/* =========================================================
+   RADIO / ITEM TYPE
+========================================================= */
+
+.type-row {
+    margin-bottom: 22px;
+}
+
+
+.radio-group {
+    display: flex;
+
+    align-items: center;
+
+    gap: 30px;
+}
+
+
+.radio-option {
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    cursor: pointer;
+
+    color: #374151;
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    user-select: none;
+}
+
+
+.radio-option input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 20px;
+    height: 20px;
+
+    border: 2px solid #cbd5e1;
+
+    border-radius: 50%;
+
+    background: #ffffff;
+
+    position: relative;
+
+    cursor: pointer;
+
+    flex-shrink: 0;
+
+    transition: 0.2s ease;
+}
+
+
+.radio-option input[type="radio"]:hover {
+    border-color: #2563eb;
+}
+
+
+.radio-option input[type="radio"]:checked {
+    border-color: #2563eb;
+}
+
+
+.radio-option input[type="radio"]:checked::after {
+    content: "";
+
+    position: absolute;
+
+    width: 8px;
+    height: 8px;
+
+    background: #2563eb;
+
+    border-radius: 50%;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+}
+
+
+.radio-option input[type="radio"]:checked + span {
+    color: #111827;
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   INPUTS + SELECT
+========================================================= */
+
+.form-row input,
+.form-row select {
+    width: 100%;
+
+    height: 48px;
+
+    padding: 0 15px;
+
+    background: #ffffff;
+
+    border: 1px solid #d6dce5;
+
+    border-radius: 7px;
+
+    outline: none;
+
+    color: #111827;
+
+    font-size: 14px;
+
+    min-width: 0;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.form-row input::placeholder {
+    color: #9ca3af;
+
+    font-size: 14px;
+}
+
+
+.form-row select {
+    color: #6b7280;
+
+    cursor: pointer;
+}
+
+
+.form-row input:focus,
+.form-row select:focus {
+    border-color: #2563eb;
+
+    box-shadow:
+        0 0 0 3px rgba(37, 99, 235, 0.09);
+}
+
+
+/* =========================================================
+   TEXTAREA
+========================================================= */
+
+.form-row textarea {
+    width: 100%;
+
+    min-height: 108px;
+
+    padding: 13px 15px;
+
+    background: #ffffff;
+
+    border: 1px solid #d6dce5;
+
+    border-radius: 7px;
+
+    outline: none;
+
+    resize: vertical;
+
+    color: #111827;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    min-width: 0;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.form-row textarea::placeholder {
+    color: #9ca3af;
+
+    font-size: 14px;
+}
+
+
+.form-row textarea:focus {
+    border-color: #2563eb;
+
+    box-shadow:
+        0 0 0 3px rgba(37, 99, 235, 0.09);
+}
+
+
+/* =========================================================
+   LOCATION + DATE
+========================================================= */
+
+.location-date-row {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 24px;
+
+    padding-left: 135px;
+
+    margin-bottom: 20px;
+}
+
+
+.small-field {
+    min-width: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+
+.small-field .field-label {
+    font-size: 14px;
+}
+
+
+.small-field input {
+    width: 100%;
+
+    height: 48px;
+
+    padding: 0 15px;
+
+    border: 1px solid #d6dce5;
+
+    border-radius: 7px;
+
+    outline: none;
+
+    background: #ffffff;
+
+    color: #111827;
+
+    font-size: 14px;
+
+    min-width: 0;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.small-field input:focus {
+    border-color: #2563eb;
+
+    box-shadow:
+        0 0 0 3px rgba(37, 99, 235, 0.09);
+}
+
+
+/* =========================================================
+   UPLOAD ROW
+========================================================= */
+
+.upload-row {
+    align-items: start;
+
+    margin-top: 4px;
+
+    margin-bottom: 28px;
+}
+
+
+/* =========================================================
+   UPLOAD GRID
+
+   IMPORTANT:
+   2 COLUMNS INSTEAD OF 4
+
+   This gives every upload box enough
+   space and completely avoids overlap.
+========================================================= */
+
+.upload-box {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 14px;
+
+    min-width: 0;
+}
+
+
+/* =========================================================
+   INDIVIDUAL UPLOAD BOX
+========================================================= */
+
+.image-upload {
+    width: 100%;
+
+    height: 145px;
+
+    min-width: 0;
+
+    position: relative;
+
+    overflow: hidden;
+
+    border: 2px dashed #d1d7e0;
+
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.image-upload:hover {
+    border-color: #2563eb;
+
+    background: #f8faff;
+
+    box-shadow:
+        0 4px 12px rgba(37, 99, 235, 0.06);
+}
+
+
+/* =========================================================
+   FILE INPUT
+========================================================= */
+
+.image-upload input[type="file"] {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    opacity: 0;
+
+    cursor: pointer;
+
+    z-index: 5;
+
+    min-width: 0;
+}
+
+
+/* =========================================================
+   UPLOAD CONTENT
+========================================================= */
+
+.upload-content {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 12px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    min-width: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   UPLOAD TITLE
+========================================================= */
+
+.upload-title {
+    display: block;
+
+    width: 100%;
+
+    max-width: 100%;
+
+    margin-bottom: 5px;
+
+    color: #2563eb;
+
+    font-size: 14px;
+
+    line-height: 1.4;
+
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+/* =========================================================
+   UPLOAD TEXT
+========================================================= */
+
+.upload-text {
+    display: block;
+
+    width: 100%;
+
+    max-width: 100%;
+
+    color: #374151;
+
+    font-size: 13px;
+
+    line-height: 1.4;
+
+    font-weight: 400;
+}
+
+
+/* =========================================================
+   UPLOAD INFO
+========================================================= */
+
+.upload-info {
+    display: block;
+
+    width: 100%;
+
+    max-width: 100%;
+
+    margin-top: 5px;
+
+    color: #9ca3af;
+
+    font-size: 11px;
+
+    line-height: 1.3;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+/* =========================================================
+   IMAGE PREVIEW
+========================================================= */
+
+.image-preview {
+    display: none;
+
+    width: 70px;
+
+    height: 70px;
+
+    margin-bottom: 7px;
+
+    object-fit: cover;
+
+    border-radius: 7px;
+
+    border: 1px solid #e5e7eb;
+
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   BOX WHEN IMAGE IS SELECTED
+========================================================= */
+
+.image-upload.has-image {
+    border-color: #2563eb;
+
+    background: #f8faff;
+}
+
+
+.image-upload.has-image .image-preview {
+    display: block;
+}
+
+
+.image-upload.has-image .upload-info {
+    color: #10b981;
+
+    font-weight: 500;
+}
+
+
+/* =========================================================
+   BUTTON AREA
+========================================================= */
+
+.button-row {
+    display: flex;
+
+    align-items: center;
+
+    gap: 25px;
+
+    padding-left: 29%;
+    margin-top: 10px;
+}
+
+
+/* =========================================================
+   CREATE / PUBLISH BUTTON
+========================================================= */
+
+.publish-btn {
+    width: 190px;
+
+    height: 46px;
+
+    border: none;
+
+    border-radius: 7px;
+
+    background: #2563eb;
+
+    color: #ffffff;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.publish-btn:hover {
+    background: #1d4ed8;
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 6px 15px rgba(37, 99, 235, 0.18);
+}
+
+
+.publish-btn:active {
+    transform: translateY(0);
+}
+
+
+/* =========================================================
+   CANCEL BUTTON
+========================================================= */
+
+.cancel-btn {
+    width: 140px;
+
+    height: 46px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border: 1px solid #d6dce5;
+
+    border-radius: 7px;
+
+    background: #ffffff;
+
+    color: #374151;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+
+.cancel-btn:hover {
+    background: #f8fafc;
+
+    border-color: #c4cad4;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 950px) {
+
+    nav {
+        padding: 0 30px;
+    }
+
+
+    .newpost-container {
+        width: calc(100% - 40px);
+
+        padding: 30px;
+    }
+
+
+    .form-row {
+        grid-template-columns: 105px minmax(0, 1fr);
+
+        column-gap: 16px;
+    }
+
+
+    .location-date-row {
+        padding-left: 121px;
+
+        gap: 18px;
+    }
+
+
+    .button-row {
+        padding-left: 121px;
+    }
+
+
+    .upload-box {
+        gap: 12px;
+    }
+
+}
+
+
+/* =========================================================
+   TABLET / SMALL SCREEN
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .newpost-container {
+        width: calc(100% - 30px);
+
+        padding: 28px 22px 30px;
+
+        margin-top: 22px;
+    }
+
+
+    .form-heading h1 {
+        font-size: 26px;
+    }
+
+
+    .form-heading p {
+        font-size: 13px;
+    }
+
+
+    .form-row {
+        display: block;
+
+        margin-bottom: 20px;
+    }
+
+
+    .form-row > .field-label {
+        display: block;
+
+        margin-bottom: 8px;
+    }
+
+
+    .location-date-row {
+        display: grid;
+
+        grid-template-columns: 1fr;
+
+        gap: 17px;
+
+        padding-left: 0;
+
+        margin-bottom: 20px;
+    }
+
+
+    .button-row {
+        padding-left: 0;
+    }
+
+
+    /*
+       Keep 2 x 2 upload layout.
+       This still looks good on tablets.
+    */
+
+    .upload-box {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 11px;
+    }
+
+
+    .image-upload {
+        height: 135px;
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 520px) {
+
+    nav {
+        height: 68px;
+
+        padding: 0 20px;
+    }
+
+
+    .logo {
+        font-size: 23px;
+    }
+
+
+    .newpost-container {
+        width: calc(100% - 24px);
+
+        padding: 24px 17px 27px;
+
+        border-radius: 11px;
+
+        margin-top: 18px;
+    }
+
+
+    .form-heading {
+        margin-bottom: 25px;
+    }
+
+
+    .form-heading h1 {
+        font-size: 24px;
+    }
+
+
+    .form-heading p {
+        font-size: 12px;
+    }
+
+
+    .field-label {
+        font-size: 13px;
+    }
+
+
+    .radio-group {
+        gap: 20px;
+
+        flex-wrap: wrap;
+    }
+
+
+    .radio-option {
+        font-size: 13px;
+    }
+
+
+    .form-row input,
+    .form-row select,
+    .small-field input {
+        height: 46px;
+
+        font-size: 13px;
+    }
+
+
+    .form-row textarea {
+        min-height: 110px;
+
+        font-size: 13px;
+    }
+
+
+    /* =========================================
+       MOBILE UPLOADS
+    ========================================= */
+
+    .upload-box {
+        grid-template-columns: 1fr 1fr;
+
+        gap: 9px;
+    }
+
+
+    .image-upload {
+        height: 125px;
+
+        border-radius: 8px;
+    }
+
+
+    .upload-content {
+        padding: 8px;
+    }
+
+
+    .upload-title {
+        font-size: 12px;
+    }
+
+
+    .upload-text {
+        font-size: 11px;
+    }
+
+
+    .upload-info {
+        font-size: 9px;
+    }
+
+
+    .image-preview {
+        width: 58px;
+
+        height: 58px;
+    }
+
+
+    .button-row {
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 9px;
+    }
+
+
+    .publish-btn,
+    .cancel-btn {
+        width: 100%;
+
+        height: 45px;
+    }
+
+}
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+========================================================= */
+
+@media (max-width: 360px) {
+
+    .newpost-container {
+        width: calc(100% - 18px);
+
+        padding: 21px 14px 24px;
+    }
+
+
+    .form-heading h1 {
+        font-size: 22px;
+    }
+
+
+    /*
+       On very small screens, one box per row
+       is cleaner than squeezing them.
+    */
+
+    .upload-box {
+        grid-template-columns: 1fr;
+    }
+
+
+    .image-upload {
+        height: 115px;
+    }
+
+}

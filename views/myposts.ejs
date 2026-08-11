@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Lost&Found | My Posts</title>
+
+    <link
+        rel="stylesheet"
+        href="/stylesheets/myposts.css"
+    >
+
+    <!-- Poppins -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         NAVBAR
+    ====================================================== -->
+
+    <nav class="navbar">
+
+
+        <!-- LOGO -->
+
+        <a href="/" class="logo">
+            Lost&Found
+        </a>
+
+
+        <!-- search bar 
+
+        <form
+            action="/searchbar"
+            method="POST"
+            class="search-box"
+        >
+
+            <span class="search-icon">
+                ⌕
+            </span>
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search items..."
+                value=""
+            >
+
+            <button
+                type="submit"
+                class="search-button">
+                ⌕
+            </button>
+
+        </form>-->
+
+
+        <!-- NAV RIGHT -->
+
+        <div class="nav-right">
+
+
+            <!-- THEME -->
+
+            <button
+                type="button"
+                class="theme-toggle"
+                id="themeToggle"
+            >
+                🌙
+            </button>
+
+
+            <!-- NOTIFICATION -->
+
+            <a
+                href="/notification"
+                class="notification-link"
+            >
+                🔔
+            </a>
+
+
+            <!-- PROFILE -->
+
+            <a
+                href="/profile"
+                class="profile-link"
+            >
+
+                <img
+                    src="/images/default-profile.png"
+                    alt="Profile"
+                    class="nav-profile-image"
+                >
+
+            </a>
+
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- =====================================================
+         MAIN LAYOUT
+    ====================================================== -->
+
+    <div class="dashboard-layout">
+
+
+        <!-- =================================================
+             SIDEBAR
+        ================================================== -->
+
+        <aside class="sidebar">
+
+
+            <a
+                href="/dashboard"
+                class="sidebar-link"
+            >
+
+                <span class="sidebar-icon">
+                    ⌂
+                </span>
+
+                <span>
+                    Dashboard
+                </span>
+
+            </a>
+
+
+            <a
+                href="/posts"
+                class="sidebar-link"
+            >
+
+                <span class="sidebar-icon">
+                    ▣
+                </span>
+
+                <span>
+                    All Posts
+                </span>
+
+            </a>
+
+
+            <a
+                href="/lostitems"
+                class="sidebar-link"
+            >
+
+                <span class="sidebar-icon">
+                    ◉
+                </span>
+
+                <span>
+                    Lost Items
+                </span>
+
+            </a>
+
+
+            <a
+                href="/founditems"
+                class="sidebar-link"
+            >
+
+                <span class="sidebar-icon">
+                    ◇
+                </span>
+
+                <span>
+                    Found Items
+                </span>
+
+            </a>
+
+
+            <a
+                href="/myposts"
+                class="sidebar-link active"
+            >
+
+                <span class="sidebar-icon">
+                    □
+                </span>
+
+                <span>
+                    My Posts
+                </span>
+
+            </a>
+
+            <a
+                href="/profile"
+                class="sidebar-link"
+            >
+
+                <span class="sidebar-icon">
+                    ♙
+                </span>
+
+                <span>
+                    Profile
+                </span>
+
+            </a>
+
+
+            <a
+                href="/logout"
+                class="sidebar-link logout"
+            >
+
+                <span class="sidebar-icon">
+                    ↪
+                </span>
+
+                <span>
+                    Logout
+                </span>
+
+            </a>
+
+
+        </aside>
+
+
+
+        <!-- =================================================
+             PAGE CONTENT
+        ================================================== -->
+
+        <main class="myposts-content">
+
+
+            <!-- =================================================
+                 PAGE HEADER
+            ================================================== -->
+
+            <div class="page-header">
+
+                <div>
+
+                    <h1>
+                        My Posts
+                    </h1>
+
+                    <p>
+                        View and manage the items you have reported.
+                    </p>
+
+                </div>
+
+
+                <a
+                    href="/newpost"
+                    class="create-post-btn"
+                >
+                    + Create Post
+                </a>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 MY POSTS SECTION
+            ================================================== -->
+
+            <section class="myposts-section">
+
+                <!--(users_posts: array of all the posts created by the user ) is available -->
+                
+                <%if(users_posts && users_posts.length>0){%>
+
+                    <%users_posts.forEach((post)=>{%>
+                        <div class="post-card">
+
+
+                        <!-- IMAGE -->
+
+                        <div class="post-image">
+
+                            <img
+                                src="/images/uploads/<%=post.main_image%>"
+                                alt="Post Image"
+                            >
+
+                        </div>
+
+
+
+                        <!-- DETAILS -->
+
+                        <div class="post-details">
+
+
+                            <!-- TITLE -->
+
+                            <div class="post-title-row">
+
+                                <h2>
+                                    <%=post.title%>
+                                </h2>
+
+                                <span class="type-badge lost">
+                                    <%=post.type%>
+                                </span>
+
+                            </div>
+
+
+                            <!-- LOCATION -->
+
+                            <p class="location">
+                                📍 <%=post.location%>
+                            </p>
+
+
+                            <!-- DESCRIPTION -->
+
+                            <p class="description">
+                                <%=post.description%>
+                            </p>
+
+
+                        </div>
+
+                        <!-- STATUS -->
+
+                        <div class="post-status">
+
+                            <span class="status unresolved">
+                                <%=post.status%>
+                            </span>
+
+                        </div>
+
+
+                    </div>
+                    <%})%>
+                <%}else{%>
+                    <div class="no-posts">
+
+                        <h2>
+                            No Posts Yet
+                        </h2>
+
+                        <p>
+                            You haven't created any posts yet.
+                        </p>
+
+                        <a
+                            href="/newpost"
+                            class="create-post-btn"
+                        >
+                            + Create Your First Post
+                        </a>
+
+                    </div>
+                <%}%>
+
+
+            </section>
+
+
+        </main>
+
+
+    </div>
+
+
+
+    <!-- =====================================================
+         THEME SCRIPT
+    ====================================================== -->
+
+    <script src="/javascript/themeToggle.js"></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,879 @@
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+
+/* =========================================================
+   BODY
+========================================================= */
+
+body {
+    min-height: 100vh;
+
+    background: #f7f9fd;
+
+    color: #172033;
+}
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar {
+    width: 100%;
+    height: 72px;
+
+    background: #ffffff;
+
+    border-bottom: 1px solid #e5eaf2;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 55px;
+}
+
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+.logo {
+    text-decoration: none;
+
+    color: #2563eb;
+
+    font-size: 25px;
+    font-weight: 700;
+
+    letter-spacing: -0.7px;
+}
+
+
+/* =========================================================
+   MAIN CONTAINER
+========================================================= */
+
+.contact-container {
+    width: 1050px;
+    max-width: calc(100% - 40px);
+
+    margin: 35px auto 60px;
+}
+
+
+/* =========================================================
+   BREADCRUMB
+========================================================= */
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    margin-bottom: 20px;
+
+    font-size: 13px;
+
+    color: #8a94a6;
+}
+
+
+.breadcrumb a {
+    text-decoration: none;
+
+    color: #2563eb;
+
+    font-weight: 500;
+
+    transition: color 0.2s ease;
+}
+
+
+.breadcrumb a:hover {
+    color: #1d4ed8;
+}
+
+
+/* =========================================================
+   CONTACT CARD
+========================================================= */
+
+.contact-card {
+    position: relative;
+
+    overflow: hidden;
+
+    background: #ffffff;
+
+    border: 1px solid #dfe6f1;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 12px 35px rgba(37, 99, 235, 0.06);
+}
+
+
+/* =========================================================
+   DECORATIVE BLUE CIRCLE
+========================================================= */
+
+.contact-card::after {
+    content: "";
+
+    position: absolute;
+
+    width: 230px;
+    height: 230px;
+
+    right: -100px;
+    top: -110px;
+
+    border-radius: 50%;
+
+    background: rgba(219, 234, 254, 0.55);
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   CONTACT HEADER
+========================================================= */
+
+.contact-header {
+    position: relative;
+
+    padding: 48px 55px 42px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f1f5ff 0%,
+            #f8faff 48%,
+            #ffffff 100%
+        );
+
+    border-bottom: 1px solid #e3e9f3;
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   HEADER BLUE GLOW
+========================================================= */
+
+.contact-header::before {
+    content: "";
+
+    position: absolute;
+
+    width: 300px;
+    height: 300px;
+
+    left: -170px;
+    bottom: -220px;
+
+    border-radius: 50%;
+
+    background: rgba(219, 234, 254, 0.35);
+}
+
+
+/* =========================================================
+   PAGE LABEL
+========================================================= */
+
+.page-label {
+    position: relative;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    padding: 8px 18px;
+
+    border-radius: 30px;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.8px;
+
+    margin-bottom: 22px;
+}
+
+
+.lost-label {
+    color: #dc5b68;
+
+    background: #fff2f3;
+
+    border: 1px solid #ffd5d9;
+}
+
+/* =========================================================
+   SUCCESS MESSAGE
+========================================================= */
+
+.sucess_msg {
+    position: fixed;
+
+    top: 82px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    z-index: 1000;
+
+    min-width: 320px;
+
+    padding: 12px 25px;
+
+    background: #ecfdf5;
+
+    color: #047857;
+
+    border: 1px solid #a7f3d0;
+
+    border-left: 4px solid #10b981;
+
+    border-radius: 7px;
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    text-align: center;
+
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+} 
+
+
+/* =========================================================
+   HEADER TITLE
+========================================================= */
+
+.contact-header h1 {
+    position: relative;
+
+    font-size: 36px;
+
+    line-height: 1.2;
+
+    font-weight: 700;
+
+    letter-spacing: -1px;
+
+    color: #172033;
+
+    margin-bottom: 12px;
+}
+
+
+.contact-header p {
+    position: relative;
+
+    max-width: 720px;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+    color: #69758a;
+}
+
+
+/* =========================================================
+   ITEM SUMMARY
+========================================================= */
+
+.item-summary {
+    display: flex;
+
+    align-items: center;
+
+    gap: 25px;
+
+    margin: 30px 55px;
+
+    padding: 20px;
+
+    background: #f8faff;
+
+    border: 1px solid #e1e8f3;
+
+    border-radius: 13px;
+}
+
+
+/* =========================================================
+   ITEM IMAGE
+========================================================= */
+
+.item-image {
+    width: 125px;
+    height: 110px;
+
+    flex-shrink: 0;
+
+    overflow: hidden;
+
+    border-radius: 10px;
+
+    background: #eef2f7;
+
+    border: 1px solid #dce4ef;
+}
+
+
+.item-image img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+}
+
+
+/* =========================================================
+   ITEM INFORMATION
+========================================================= */
+
+.item-info {
+    min-width: 0;
+
+    flex: 1;
+}
+
+
+.item-info h2 {
+    font-size: 20px;
+
+    font-weight: 600;
+
+    color: #172033;
+
+    margin-bottom: 9px;
+}
+
+
+.item-info p {
+    font-size: 13px;
+
+    color: #6d7788;
+
+    margin-bottom: 5px;
+}
+
+
+.item-info p span {
+    color: #3d4758;
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   LOST STATUS
+========================================================= */
+
+.status.lost {
+    display: inline-flex;
+
+    margin-top: 7px;
+
+    padding: 6px 13px;
+
+    border-radius: 6px;
+
+    background: #fff0f1;
+
+    color: #d95763;
+
+    font-size: 11px;
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   CONTACT FORM
+========================================================= */
+
+.contact-form {
+    margin: 0 55px 45px;
+
+    padding-top: 30px;
+
+    border-top: 1px solid #e8edf4;
+}
+
+
+/* =========================================================
+   FORM GROUP
+========================================================= */
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    color: #354052;
+}
+
+
+/* =========================================================
+   TEXTAREA
+========================================================= */
+
+.form-group textarea {
+    width: 100%;
+
+    min-height: 135px;
+
+    resize: vertical;
+
+    padding: 14px 16px;
+
+    border: 1px solid #d8e0eb;
+
+    border-radius: 9px;
+
+    outline: none;
+
+    background: #ffffff;
+
+    color: #273244;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+
+.form-group textarea::placeholder {
+    color: #a1aaba;
+}
+
+
+.form-group textarea:focus {
+    border-color: #7da6ed;
+
+    background: #fbfdff;
+
+    box-shadow:
+        0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+
+
+/* =========================================================
+   CONTACT INPUT
+========================================================= */
+
+.form-group input {
+    width: 100%;
+
+    height: 47px;
+
+    padding: 0 16px;
+
+    border: 1px solid #d8e0eb;
+
+    border-radius: 9px;
+
+    outline: none;
+
+    background: #ffffff;
+
+    color: #273244;
+
+    font-size: 13px;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+
+.form-group input::placeholder {
+    color: #a1aaba;
+}
+
+
+.form-group input:focus {
+    border-color: #7da6ed;
+
+    background: #fbfdff;
+
+    box-shadow:
+        0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+
+
+/* =========================================================
+   FORM ACTIONS
+========================================================= */
+
+.form-actions {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 11px;
+
+    margin-top: 30px;
+}
+
+
+/* =========================================================
+   CANCEL BUTTON
+========================================================= */
+
+.cancel-btn {
+    height: 44px;
+
+    min-width: 105px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 0 20px;
+
+    border: 1px solid #d5dce7;
+
+    border-radius: 8px;
+
+    background: #ffffff;
+
+    color: #4c5667;
+
+    text-decoration: none;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+.cancel-btn:hover {
+    background: #f7f9fc;
+
+    border-color: #c4cedc;
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   SEND MESSAGE BUTTON
+========================================================= */
+
+.send-btn {
+    height: 44px;
+
+    min-width: 145px;
+
+    padding: 0 23px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #3b82f6
+        );
+
+    color: #ffffff;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 6px 15px rgba(37, 99, 235, 0.16);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+
+.send-btn:hover {
+    background:
+        linear-gradient(
+            135deg,
+            #1d4ed8,
+            #2563eb
+        );
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 8px 18px rgba(37, 99, 235, 0.22);
+}
+
+
+.send-btn:active {
+    transform: translateY(0);
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 800px) {
+
+    .navbar {
+        padding: 0 30px;
+    }
+
+
+    .contact-container {
+        max-width: calc(100% - 30px);
+    }
+
+
+    .contact-header {
+        padding: 40px 35px;
+    }
+
+
+    .item-summary {
+        margin-left: 35px;
+        margin-right: 35px;
+    }
+
+
+    .contact-form {
+        margin-left: 35px;
+        margin-right: 35px;
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        height: 68px;
+
+        padding: 0 20px;
+    }
+
+
+    .logo {
+        font-size: 23px;
+    }
+
+
+    .contact-container {
+        width: 100%;
+
+        max-width: calc(100% - 24px);
+
+        margin: 22px auto 35px;
+    }
+
+
+    .breadcrumb {
+        font-size: 11px;
+
+        gap: 6px;
+
+        margin-bottom: 15px;
+    }
+
+
+    .contact-card {
+        border-radius: 13px;
+    }
+
+
+    .contact-header {
+        padding: 32px 22px 30px;
+    }
+
+
+    .page-label {
+        font-size: 10px;
+
+        padding: 7px 14px;
+
+        margin-bottom: 17px;
+    }
+
+
+    .contact-header h1 {
+        font-size: 27px;
+
+        letter-spacing: -0.6px;
+    }
+
+
+    .contact-header p {
+        font-size: 12px;
+
+        line-height: 1.65;
+    }
+
+
+    .item-summary {
+        margin: 22px;
+
+        padding: 14px;
+
+        gap: 15px;
+
+        align-items: flex-start;
+    }
+
+
+    .item-image {
+        width: 90px;
+
+        height: 85px;
+    }
+
+
+    .item-info h2 {
+        font-size: 17px;
+
+        margin-bottom: 7px;
+    }
+
+
+    .item-info p {
+        font-size: 11px;
+    }
+
+
+    .contact-form {
+        margin: 0 22px 28px;
+
+        padding-top: 24px;
+    }
+
+
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+
+    .form-group label {
+        font-size: 12px;
+    }
+
+
+    .form-group textarea {
+        min-height: 120px;
+
+        font-size: 12px;
+    }
+
+
+    .form-group input {
+        height: 44px;
+
+        font-size: 12px;
+    }
+
+
+    .form-actions {
+        flex-direction: column-reverse;
+
+        width: 100%;
+
+        margin-top: 24px;
+
+        gap: 9px;
+    }
+
+
+    .cancel-btn,
+    .send-btn {
+        width: 100%;
+
+        height: 44px;
+    }
+
+}
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+========================================================= */
+
+@media (max-width: 400px) {
+
+    .contact-header h1 {
+        font-size: 24px;
+    }
+
+
+    .item-summary {
+        flex-direction: column;
+    }
+
+
+    .item-image {
+        width: 100%;
+
+        height: 150px;
+    }
+
+
+    .item-info {
+        width: 100%;
+    }
+
+}

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lost&Found | Dashboard</title>
+
+    <link rel="stylesheet" href="/stylesheets/dashboard.css">
+    
+
+    <!-- Poppins -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         TOP NAVBAR
+    ========================== -->
+
+    <nav class="navbar">
+
+
+        <!-- LOGO -->
+
+        <a href="/" class="logo">
+            Lost&Found
+        </a>
+    
+        <!-- search bar -->
+
+        <form
+            action="/searchbar"
+            method="POST"
+            class="search-box"
+        >
+
+            <span class="search-icon">
+                ⌕
+            </span>
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search items..."
+                value=""
+            >
+
+            <button
+                type="submit"
+                class="search-button">
+                ⌕
+            </button>
+
+        </form>
+
+
+        <!-- RIGHT SIDE -->
+
+        <!--user : user-document is available -->
+
+        <div class="nav-right">
+
+            <!-- DARK MODE LIGHT MODE TOGGLE -->
+            <button class="theme-toggle" id="themeToggle" type="button">
+                🌙
+            </button>
+
+            <a href="/notification" class="notification-link">
+
+                <button class="notification-btn">
+                    🔔
+                    
+                    <!--number of unresolved notifications should be displayed-->
+
+                    <!--now user.notifications = array of notification-documents -->
+
+                    <% let count=0%>
+
+                    <%if(user.notifications.length>0){%>
+
+                        <%user.notifications.forEach((notification)=>{%>
+                            <%if(notification.notification_status && notification.notification_status.toLowerCase()==="unresolved"){%>
+                                <%count++;%>
+                            <%}%>
+                        <%})%>
+                    <%}%>
+
+                    <span class="notification-count">
+                        <%=count%>
+                    </span>
+                    
+                 </button>
+
+            </a>
+            
+
+            <a href="/profile" class="profile-link">
+
+                <!-- Add your profile image later -->
+                <img
+                    src="/images/uploads/<%=user.profilepic%>"
+                    alt="Profile"
+                    class="profile-image"
+                >
+
+            </a>
+
+        </div>
+
+
+    </nav>
+
+
+
+    <!-- =========================
+         MAIN LAYOUT
+    ========================== -->
+
+    <div class="dashboard-layout">
+
+
+        <!-- =========================
+             SIDEBAR
+        ========================== -->
+
+        <aside class="sidebar">
+
+
+            <a href="/dashboard" class="sidebar-link active">
+
+                <span class="sidebar-icon">⌂</span>
+
+                <span>Dashboard</span>
+
+            </a>
+
+
+            <a href="/lostitems" class="sidebar-link">
+
+                <span class="sidebar-icon">◉</span>
+
+                <span>Lost Items</span>
+
+            </a>
+
+
+            <a href="/founditems" class="sidebar-link">
+
+                <span class="sidebar-icon">◇</span>
+
+                <span>Found Items</span>
+
+            </a>
+
+
+            <a href="/myposts" class="sidebar-link">
+
+                <span class="sidebar-icon">□</span>
+
+                <span>My Posts</span>
+
+            </a>
+
+
+            <a href="/profile" class="sidebar-link">
+
+                <span class="sidebar-icon">♙</span>
+
+                <span>Profile</span>
+
+            </a>
+
+
+            <a href="/logout" class="sidebar-link logout">
+
+                <span class="sidebar-icon">↪</span>
+
+                <span>Logout</span>
+
+            </a>
+
+
+        </aside>
+
+
+
+        <!-- =========================
+             DASHBOARD CONTENT
+        ========================== -->
+
+        <main class="dashboard-content">
+
+
+            <!-- =========================
+                 WELCOME HEADER
+            ========================== -->
+
+            <!--user:user doc is available -->
+
+            <div class="dashboard-header">
+                
+                <div>
+
+                    <h1>
+                        Welcome back <%=user.fullname%> ! 👋
+                    </h1>
+
+                    <p>
+                        Let's help find what's lost and return what's found.
+                    </p>
+
+                </div>
+
+
+                <a href="/newpost" class="new-post-btn">
+
+                    <span>+</span>
+
+                    New Post
+
+                </a>
+
+
+            </div>
+
+
+
+            <!-- =========================
+                 STATISTICS
+            ========================== -->
+
+
+            <!-- user: user-document is available -->
+
+            <section class="stats-container">
+
+
+                <!-- LOST ITEMS -->
+
+                <a href="/lostitems" style="text-decoration: none;">
+                    <div class="stat-card">
+
+                        <!--user.Lost_posts.length = number of lost items -->
+
+                        <h2><%=user.Lost_posts.length%></h2>
+
+                        <p>Lost Items</p>
+
+                    </div>
+                </a>
+
+                <!-- FOUND ITEMS -->
+
+                <a href="/founditems" style="text-decoration: none;">
+                    <div class="stat-card">
+
+                        <!--user.Found_posts.length = nuber of found items -->
+
+                        <h2><%=user.Found_posts.length%></h2>
+
+                        <p>Found Items</p>
+
+                    </div>
+                </a>
+                
+
+
+                <!-- MY POSTS -->
+
+                <div class="stat-card" style="text-decoration: none;">
+
+                    <h2><%=user.posts.length%></h2>
+
+                    <p>My Posts</p>
+
+                </div>
+                
+
+
+            </section>
+
+
+
+            <!-- =========================
+                 RECENT POSTS
+            ========================== -->
+
+            <section class="recent-section">
+
+
+                <div class="section-header">
+
+                    <h2>
+                        All Posts
+                    </h2>
+
+                    <a href="/posts">
+                        View All
+                    </a>
+
+                </div>
+
+
+
+                <!-- =========================
+                     POST 
+                ========================== -->
+
+                <!--(allposts: array of all the post documents) is available-->
+
+                <% allposts.forEach((post)=>{ %>
+                
+                    <a href="/postdetails/<%=post._id%>" class="post-card-link">
+                        <div class="post-card" >
+
+                            <div class="post-image">
+
+                                <!-- ADD IMAGE PATH LATER -->
+
+                                <img src="/images/uploads/<%=post.main_image%>" >
+
+                            </div>
+
+
+                            <div class="post-details">
+
+                                <h3>
+                                    <%=post.type%>: <%=post.title%>
+                                </h3>
+
+                                <p>
+                                    <%=post.location%>
+                                </p>
+
+                            </div>
+
+                            <% if (post.status && post.status.toLowerCase() === "resolved") { %>
+
+    <span class="status resolved">
+        Resolved
+    </span>
+
+<% } else if (post.type && post.type.toLowerCase() === "found") { %>
+
+    <span class="status found">
+        Found
+    </span>
+
+<% } else if (post.type && post.type.toLowerCase() === "lost") { %>
+
+    <span class="status lost">
+        Lost
+    </span>
+
+<% } %>
+                    
+                        </div>
+                    </a>
+
+                <% }) %>
+                
+            
+                
+
+            </section>
+
+
+        </main>
+
+
+    </div>
+
+<script src="/javascript/themeToggle.js"></script>
+
+</body>
+
+</html>

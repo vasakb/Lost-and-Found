@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lost&Found | Lost Items</title>
+
+    <link rel="stylesheet" href="/stylesheets/lostitems.css">
+
+    <!-- Poppins -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         TOP NAVBAR
+    ========================== -->
+
+    <!--user : user-document is available -->
+
+    <nav class="navbar">
+
+
+        <a href="/" class="logo">
+            Lost&Found
+        </a>
+
+
+        <!-- search bar 
+
+        <form
+            action="/searchbar"
+            method="POST"
+            class="search-box"
+        >
+
+            <span class="search-icon">
+                ⌕
+            </span>
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search items..."
+                value=""
+            >
+
+            <button
+                type="submit"
+                class="search-button">
+                ⌕
+            </button>
+
+        </form>-->
+
+
+        <!-- RIGHT SIDE -->
+
+        <div class="nav-right">
+
+
+            <!-- THEME -->
+
+            <button
+                class="theme-toggle"
+                id="themeToggle"
+                type="button"
+            >
+                🌙
+            </button>
+
+
+            <!-- NOTIFICATION -->
+
+            <a href="/notification">
+
+                <button class="notification-btn">
+                    🔔
+                </button>
+
+            </a>
+
+
+            <!-- PROFILE -->
+
+            <a
+                href="/profile"
+                class="profile-link"
+            >
+
+                <img
+                    src="/images/uploads/<%=user.profilepic%>"
+                    alt="Profile"
+                    class="profile-image"
+                >
+
+            </a>
+
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- =========================
+         MAIN LAYOUT
+    ========================== -->
+
+    <div class="dashboard-layout">
+
+
+        <!-- =========================
+             SIDEBAR
+        ========================== -->
+
+        <aside class="sidebar">
+
+
+            <a
+                href="/dashboard"
+                class="sidebar-link"
+            >
+
+                <span class="sidebar-icon">⌂</span>
+                <span>Dashboard</span>
+
+            </a>
+
+
+            <a
+                href="/lostitems"
+                class="sidebar-link active"
+            >
+
+                <span class="sidebar-icon">◉</span>
+                <span>Lost Items</span>
+
+            </a>
+
+
+            <a
+                href="/founditems"
+                class="sidebar-link"
+            >
+
+                <span class="sidebar-icon">◇</span>
+                <span>Found Items</span>
+
+            </a>
+
+
+            <a
+                href="/myposts"
+                class="sidebar-link"
+            >
+
+                <span class="sidebar-icon">□</span>
+                <span>My Posts</span>
+
+            </a>
+
+
+
+            <a
+                href="/profile"
+                class="sidebar-link"
+            >
+
+                <span class="sidebar-icon">♙</span>
+                <span>Profile</span>
+
+            </a>
+
+
+            <a
+                href="/logout"
+                class="sidebar-link logout"
+            >
+
+                <span class="sidebar-icon">↪</span>
+                <span>Logout</span>
+
+            </a>
+
+
+        </aside>
+
+
+
+        <!-- =========================
+             PAGE CONTENT
+        ========================== -->
+
+        <main class="lostitems-content">
+
+
+            <!-- =========================
+                 PAGE HEADER
+            ========================== -->
+
+            <div class="page-header">
+
+                <div>
+
+                    <h1>
+                        Lost Items
+                    </h1>
+
+                    <p>
+                        Browse items reported as lost.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =========================
+                 LOST ITEMS
+            ========================== -->
+
+            <section class="lost-items-section">
+
+
+                <% if (all_lostitems && all_lostitems.length > 0) { %>
+
+
+                    <% all_lostitems.forEach((lostitem) => { %>
+
+
+                        <!-- =========================
+                             LOST ITEM CARD
+                        ========================== -->
+
+                        <!--<a
+                            href="/postdetails/<%= lostitem._id %>"
+                            class="lost-card-link">-->
+
+                            <div class="lost-card">
+
+
+                                <!-- IMAGE -->
+
+                                <div class="lost-image">
+
+                                    <img
+                                        src="/images/uploads/<%= lostitem.main_image %>"
+                                        alt="<%= lostitem.title %>"
+                                    >
+
+                                </div>
+
+
+
+                                <!-- DETAILS -->
+
+                                <div class="lost-details">
+
+
+                                    <h2>
+                                        <%= lostitem.title %>
+                                    </h2>
+
+
+                                    <p class="location">
+
+                                        📍 <%= lostitem.location %>
+
+                                    </p>
+
+
+                                    <p class="description">
+
+                                        <%= lostitem.description %>
+
+                                    </p>
+
+
+                                </div>
+
+
+
+                                <!-- =========================
+                                     STATUS
+                                ========================== -->
+
+                                <% if (
+                                    lostitem.status &&
+                                    lostitem.status.toLowerCase() === "resolved"
+                                ) { %>
+
+
+                                    <span class="status resolved">
+                                        Resolved
+                                    </span>
+
+
+                                <% } else { %>
+
+
+                                    <span class="status unresolved">
+                                        Unresolved
+                                    </span>
+
+
+                                <% } %>
+
+
+                            </div>
+
+                        <!--</a>-->
+
+
+                    <% }) %>
+
+
+                <% } else { %>
+
+
+                    <!-- =========================
+                         NO ITEMS
+                    ========================== -->
+
+                    <div class="no-items">
+
+                        <h2>
+                            No Lost Items
+                        </h2>
+
+                        <p>
+                            There are currently no items reported as lost.
+                        </p>
+
+                    </div>
+
+
+                <% } %>
+
+
+            </section>
+
+
+        </main>
+
+
+    </div>
+
+
+
+    <!-- THEME SCRIPT -->
+
+    <script src="/javascript/themeToggle.js"></script>
+
+
+</body>
+
+</html>

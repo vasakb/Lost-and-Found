@@ -1,0 +1,662 @@
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+    font-family: "Poppins", sans-serif;
+}
+
+
+/* =========================================================
+   LIGHT THEME VARIABLES
+========================================================= */
+
+:root {
+
+    --bg-color: #f7f8fc;
+
+    --surface-color: #ffffff;
+
+    --surface-secondary: #faf9ff;
+
+    --border-color: #e2e4ec;
+
+    --text-primary: #171827;
+
+    --text-secondary: #667085;
+
+    --text-muted: #8b93a3;
+
+    --logo-color: #6d5dfc;
+
+    --primary-color: #6d5dfc;
+
+    --primary-hover: #5b4ce6;
+
+    --success-bg: #ecfdf5;
+
+    --success-border: #a7f3d0;
+
+    --success-color: #16a34a;
+
+    --success-dark: #047857;
+
+    --message-bg: #faf9ff;
+
+    --message-border: #e5e0ff;
+
+    --shadow:
+        0 15px 40px rgba(30, 25, 70, 0.08);
+
+    --button-text: #ffffff;
+}
+
+
+/* =========================================================
+   DARK THEME
+   NAVY + LAVENDER
+========================================================= */
+
+body.dark-mode {
+
+    --bg-color: #0b1120;
+
+    --surface-color: #151d32;
+
+    --surface-secondary: #1b243b;
+
+    --border-color: #2b3652;
+
+    --text-primary: #f5f3ff;
+
+    --text-secondary: #b8b5c9;
+
+    --text-muted: #85829a;
+
+    --logo-color: #c9b8ff;
+
+    --primary-color: #7c8cff;
+
+    --primary-hover: #6574e8;
+
+    --success-bg: #172f2b;
+
+    --success-border: #28584d;
+
+    --success-color: #4ade80;
+
+    --success-dark: #6ee7b7;
+
+    --message-bg: #1b243b;
+
+    --message-border: #35415e;
+
+    --shadow:
+        0 15px 40px rgba(0, 0, 0, 0.35);
+
+    --button-text: #ffffff;
+}
+
+
+/* =========================================================
+   BODY
+========================================================= */
+
+body {
+
+    min-height: 100vh;
+
+    background: var(--bg-color);
+
+    color: var(--text-primary);
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease;
+}
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar {
+
+    width: 100%;
+
+    height: 72px;
+
+    background: var(--surface-color);
+
+    border-bottom: 1px solid var(--border-color);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 55px;
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease;
+}
+
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+.logo {
+
+    text-decoration: none;
+
+    color: var(--logo-color);
+
+    font-size: 26px;
+
+    font-weight: 700;
+
+    letter-spacing: -0.6px;
+
+    transition: color 0.2s ease;
+}
+
+.logo:hover {
+
+    color: var(--primary-hover);
+}
+
+
+/* =========================================================
+   THEME TOGGLE
+========================================================= */
+
+.theme-toggle {
+
+    width: 40px;
+
+    height: 40px;
+
+    border-radius: 50%;
+
+    border: 1px solid var(--border-color);
+
+    background: var(--surface-secondary);
+
+    color: var(--text-primary);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    cursor: pointer;
+
+    font-size: 18px;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+
+    background: var(--message-bg);
+
+    border-color: var(--primary-color);
+
+    transform: translateY(-1px);
+}
+
+.theme-toggle:active {
+
+    transform: translateY(0);
+}
+
+
+/* =========================================================
+   MAIN CONTAINER
+========================================================= */
+
+.happy-container {
+
+    min-height: calc(100vh - 72px);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 50px 20px;
+}
+
+
+/* =========================================================
+   HAPPY CARD
+========================================================= */
+
+.happy-card {
+
+    width: 100%;
+
+    max-width: 620px;
+
+    background: var(--surface-color);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 18px;
+
+    padding: 55px 50px;
+
+    text-align: center;
+
+    box-shadow: var(--shadow);
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+/* =========================================================
+   SUCCESS ICON
+========================================================= */
+
+.success-icon {
+
+    width: 76px;
+
+    height: 76px;
+
+    margin: 0 auto 25px;
+
+    border-radius: 50%;
+
+    background: var(--success-bg);
+
+    border: 1px solid var(--success-border);
+
+    color: var(--success-color);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 34px;
+
+    font-weight: 600;
+
+    box-shadow:
+        0 8px 20px rgba(22, 163, 74, 0.10);
+
+    animation: popIn 0.45s ease;
+}
+
+
+/* =========================================================
+   ICON ANIMATION
+========================================================= */
+
+@keyframes popIn {
+
+    0% {
+
+        transform: scale(0.7);
+
+        opacity: 0;
+    }
+
+    70% {
+
+        transform: scale(1.08);
+
+        opacity: 1;
+    }
+
+    100% {
+
+        transform: scale(1);
+
+        opacity: 1;
+    }
+}
+
+
+/* =========================================================
+   HEADING
+========================================================= */
+
+.happy-card h1 {
+
+    font-size: 30px;
+
+    line-height: 1.3;
+
+    font-weight: 600;
+
+    color: var(--text-primary);
+
+    margin-bottom: 13px;
+
+    letter-spacing: -0.4px;
+}
+
+
+/* =========================================================
+   MAIN MESSAGE
+========================================================= */
+
+.main-message {
+
+    font-size: 16px;
+
+    line-height: 1.7;
+
+    color: var(--text-primary);
+
+    font-weight: 500;
+
+    margin-bottom: 8px;
+}
+
+
+/* =========================================================
+   SUB MESSAGE
+========================================================= */
+
+.sub-message {
+
+    max-width: 480px;
+
+    margin: 0 auto;
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    color: var(--text-secondary);
+}
+
+
+/* =========================================================
+   DIVIDER
+========================================================= */
+
+.divider {
+
+    width: 55px;
+
+    height: 1px;
+
+    margin: 28px auto;
+
+    background: var(--border-color);
+}
+
+
+/* =========================================================
+   THANK YOU MESSAGE
+========================================================= */
+
+.thank-you {
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+    color: var(--text-muted);
+
+    margin-bottom: 30px;
+}
+
+
+/* =========================================================
+   DASHBOARD BUTTON
+========================================================= */
+
+.dashboard-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: 43px;
+
+    padding: 11px 23px;
+
+    border-radius: 8px;
+
+    background: var(--primary-color);
+
+    color: var(--button-text);
+
+    border: 1px solid var(--primary-color);
+
+    text-decoration: none;
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.dashboard-btn:hover {
+
+    background: var(--primary-hover);
+
+    border-color: var(--primary-hover);
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 5px 14px rgba(109, 93, 252, 0.24);
+}
+
+.dashboard-btn:active {
+
+    transform: translateY(0);
+
+    box-shadow: none;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .navbar {
+
+        padding: 0 35px;
+    }
+
+
+    .happy-container {
+
+        padding: 40px 20px;
+    }
+
+
+    .happy-card {
+
+        padding: 45px 35px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .navbar {
+
+        height: 68px;
+
+        padding: 0 20px;
+    }
+
+
+    .logo {
+
+        font-size: 23px;
+    }
+
+
+    .theme-toggle {
+
+        width: 37px;
+
+        height: 37px;
+
+        font-size: 16px;
+    }
+
+
+    .happy-container {
+
+        min-height: calc(100vh - 68px);
+
+        padding: 30px 14px;
+    }
+
+
+    .happy-card {
+
+        padding: 40px 24px;
+
+        border-radius: 14px;
+    }
+
+
+    .success-icon {
+
+        width: 65px;
+
+        height: 65px;
+
+        margin-bottom: 21px;
+
+        font-size: 29px;
+    }
+
+
+    .happy-card h1 {
+
+        font-size: 25px;
+
+        margin-bottom: 11px;
+    }
+
+
+    .main-message {
+
+        font-size: 14px;
+
+        line-height: 1.7;
+    }
+
+
+    .sub-message {
+
+        font-size: 13px;
+
+        line-height: 1.7;
+    }
+
+
+    .divider {
+
+        margin: 24px auto;
+    }
+
+
+    .thank-you {
+
+        font-size: 12px;
+
+        margin-bottom: 25px;
+    }
+
+
+    .dashboard-btn {
+
+        width: 100%;
+
+        min-height: 42px;
+
+        font-size: 12px;
+    }
+}
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+========================================================= */
+
+@media (max-width: 400px) {
+
+    .happy-container {
+
+        padding: 25px 10px;
+    }
+
+
+    .happy-card {
+
+        padding: 35px 20px;
+    }
+
+
+    .success-icon {
+
+        width: 58px;
+
+        height: 58px;
+
+        font-size: 26px;
+    }
+
+
+    .happy-card h1 {
+
+        font-size: 22px;
+    }
+
+
+    .main-message {
+
+        font-size: 13px;
+    }
+
+
+    .sub-message {
+
+        font-size: 12px;
+    }
+}
