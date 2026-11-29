@@ -6,6 +6,8 @@ const jwt=require('jsonwebtoken');
 const bcrypt=require('bcrypt');
 const path=require('path');
 const cookorParser=require('cookie-parser');
+const session=require('express-session');
+const flash=require('connect-flash');
 const indexRouter=require('./routes/indexRouter.js');
 const usersRouter=require('./routes/usersRouter.js');
 const postRouter=require('./routes/postRouter.js');
@@ -14,6 +16,12 @@ const postRouter=require('./routes/postRouter.js');
 app.use(express.json());
 app.use(express.urlencoded({extended:true}));
 app.use(cookorParser());
+app.use(session({
+    secret: process.env.EXPRESS_SESSION_SECRET || "mysecret key",
+    resave: false,
+    saveUninitialized: false
+}));
+app.use(flash());
 app.use(express.static(path.join(__dirname,"public")));
 
 app.set("view engine","ejs");

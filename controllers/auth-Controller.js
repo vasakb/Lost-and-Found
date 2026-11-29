@@ -31,37 +31,37 @@ module.exports=async function createuser(req,res){
         }
     }*/
 
-    //before creating the user first we have to check wether the user already exists or not
+    try {
+        //before creating the user first we have to check wether the user already exists or not
+        const existingUser = await userModel.findOne({email: req.body.email});
 
-    const user =await userModel.findOne({email:req.body.email});
-    
-    if(user){
-        req.flash("error","user already exists!!");
-        res.redirect("/createaccount");
-    }
-    else{
+        if(existingUser){
+            req.flash("error","user already exists!!");
+            return res.redirect("/createaccount");
+        }
 
-        bcrypt.genSalt(10,(err,salt)=>{
-            bcrypt.hash(req.body.password,salt,async(err,hash)=>{
+        if(!process.env.JWT_SECRET){
+            throw new Error("JWT_SECRET environment variable is not set");
+        }
 
-                const user=await userModel.create({
-                    fullname:req.body.fullname,
-                    email:req.body.email,
-                    password:hash
-                })
+        const salt = await bcrypt.genSalt(10);
+        const hash = await bcrypt.hash(req.body.password, salt);
 
-                //create a token-->store it indise a cookie-->send the cookie to the browser
-                
-                //token should contain email userid 
+        const user = await userModel.create({
+            fullname: req.body.fullname,
+            email: req.body.email,
+            password: hash
+        });
 
-                let token=jwt.sign({email:user.email,userid:user._id},process.env.JWT_SECRET);
-                res.cookie("token",token);
+        let token = jwt.sign({email: user.email, userid: user._id}, process.env.JWT_SECRET);
+        res.cookie("token", token);
 
-                req.flash("sucess","user created sucessfully!!");
-                res.redirect("/createaccount");
-            })
-        })
-
+        req.flash("sucess","user created sucessfully!!");
+        return res.redirect("/createaccount");
+    } catch (err) {
+        console.error("Create user error:", err);
+        req.flash("error", "Unable to create account: " + err.message);
+        return res.redirect("/createaccount");
     }
 
 }

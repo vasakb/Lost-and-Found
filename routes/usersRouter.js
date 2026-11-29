@@ -12,14 +12,6 @@ const router=express.Router();
 
 const createuser=require('../controllers/auth-Controller.js');
 
-router.use(session({
-    secret:"mysecret key",
-    resave:false,
-    saveUninitialized:false
-}));
-
-router.use(flash());
-
 router.use(cookieParser());
 
 //express.Router creates a router object like this 
@@ -43,27 +35,33 @@ router.post("/loginuser",async(req,res)=>{
     }*/
 
 
-    let user=await userModel.findOne({email:req.body.email});
+    try {
+        let user=await userModel.findOne({email:req.body.email});
 
-    if(!user){
-        req.flash("error","user does not exist !!");
-        return res.redirect("/login");
-    }
+        if(!user){
+            req.flash("error","user does not exist !!");
+            return res.redirect("/login");
+        }
 
-    //password verification
+        if(!process.env.JWT_SECRET){
+            throw new Error("JWT_SECRET environment variable is not set");
+        }
 
-    bcrypt.compare(req.body.password,user.password,(err,result)=>{
+        const result = await bcrypt.compare(req.body.password, user.password);
         if(result===true){
-            //create a token-->store it inside a cookie-->send the cookie to the browser
             let token=jwt.sign({email:user.email,userid:user._id},process.env.JWT_SECRET);
             res.cookie("token",token);
-            res.redirect("/dashboard");
+            return res.redirect("/dashboard");
         }
         else{
             req.flash("error","you cannot login wrong password!!");
-            res.redirect("/login");
+            return res.redirect("/login");
         }
-    })
+    } catch (err) {
+        console.error("Login error:", err);
+        req.flash("error","Unable to login: " + err.message);
+        return res.redirect("/login");
+    }
 
 })
 

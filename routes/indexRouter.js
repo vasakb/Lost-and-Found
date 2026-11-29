@@ -12,14 +12,6 @@ const {isLoggedIn}=require("../middlewares/isLoggedIn.js");
 const userModel = require('../models/user-model.js');
 const upload=require("../config/multer-config.js");
 
-router.use(session({
-    secret:"mysecret key",
-    resave:false,
-    saveUninitialized:false
-}));
-
-router.use(flash());
-
 
 //express.Router creates a router object like this 
 
