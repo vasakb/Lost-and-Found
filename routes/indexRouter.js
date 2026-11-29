@@ -86,6 +86,10 @@ router.get("/dashboard",isLoggedIn,async(req,res)=>{
     }*/
 
     const user=await userModel.findOne({email:req.userinfo.email}).populate("notifications");
+    if(!user){
+        res.cookie("token","");
+        return res.redirect("/login");
+    }
 
     const allposts=await postModel.find();
 
@@ -128,6 +132,9 @@ router.get("/postdetails/:postid",async(req,res)=>{
 
     //find the post with the tehlp of postid
     const post=await postModel.findOne({_id:req.params.postid});
+    if(!post){
+        return res.redirect("/dashboard");
+    }
     res.render("postdetails.ejs",{post:post}); 
 
 })
@@ -155,6 +162,9 @@ router.get("/contactowner/:postid",async(req,res)=>{
 
     //find the post with the help of postid
     const post=await postModel.findOne({_id:req.params.postid});
+    if(!post){
+        return res.redirect("/dashboard");
+    }
     const sucess=req.flash("sucess");
     //sucess="Notification sent sucessfully!!!"
 
@@ -267,6 +277,10 @@ router.get("/notification",isLoggedIn,async(req,res)=>{
     const sucess=req.flash("sucess");
 
     let user=await userModel.findOne({_id:req.userinfo.userid}).populate("notifications");
+    if(!user){
+        res.cookie("token","");
+        return res.redirect("/login");
+    }
     const notifications=user.notifications;
 
     res.render("notification.ejs",{notifications:notifications , sucess:sucess});
@@ -376,6 +390,10 @@ router.get("/lostitems",isLoggedIn,async(req,res)=>{
     */
 
     const user=await userModel.findOne({email:req.userinfo.email});
+    if(!user){
+        res.cookie("token","");
+        return res.redirect("/login");
+    }
 
     const all_lostitems=await postModel.find({type:"lost"});
 
@@ -402,6 +420,10 @@ router.get("/founditems",isLoggedIn,async(req,res)=>{
     */
    
     const user=await userModel.findOne({email:req.userinfo.email});
+    if(!user){
+        res.cookie("token","");
+        return res.redirect("/login");
+    }
 
     const all_founditems=await postModel.find({type:"found"});
 
@@ -437,6 +459,10 @@ router.get("/profile",isLoggedIn,async(req,res)=>{
     const sucess=req.flash("sucess");
    
     const user = await userModel.findOne({email:req.userinfo.email});
+    if(!user){
+        res.cookie("token","");
+        return res.redirect("/login");
+    }
 
     res.render("profile.ejs",{user:user , sucess:sucess});
 })
@@ -468,8 +494,14 @@ router.post("/profile_update",isLoggedIn,upload.single("profileImage"),async(req
 
     //find the loggen-in user
     let user = await userModel.findOne({email:req.userinfo.email});
+    if(!user){
+        res.cookie("token","");
+        return res.redirect("/login");
+    }
 
-    user.profilepic=req.file.filename;
+    if(req.file){
+        user.profilepic=req.file.filename;
+    }
     user.fullname=req.body.fullname;
     user.email=req.body.email;
 
@@ -498,6 +530,10 @@ router.get("/myposts",isLoggedIn,async(req,res)=>{
     } */
 
     const user=await userModel.findOne({email:req.userinfo.email});
+    if(!user){
+        res.cookie("token","");
+        return res.redirect("/login");
+    }
     const users_posts= user.posts;
      
     res.render("myposts.ejs",{users_posts:users_posts});

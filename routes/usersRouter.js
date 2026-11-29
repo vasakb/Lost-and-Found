@@ -47,7 +47,7 @@ router.post("/loginuser",async(req,res)=>{
 
     if(!user){
         req.flash("error","user does not exist !!");
-        res.redirect("/login");
+        return res.redirect("/login");
     }
 
     //password verification

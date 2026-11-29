@@ -16,7 +16,8 @@ app.use(express.urlencoded({extended:true}));
 app.use(cookorParser());
 app.use(express.static(path.join(__dirname,"public")));
 
-app.set("view-engine","ejs");
+app.set("view engine","ejs");
+app.set("views",path.join(__dirname,"views"));
 
 //routes
 app.use("/",indexRouter);
@@ -24,7 +25,12 @@ app.use("/",indexRouter);
 app.use("/users",usersRouter);
 app.use("/posts",postRouter);
 
-app.listen(4000,(req,res)=>{
-    console.log("server is waiting for requests on port 4000!!");
-})
+const PORT = process.env.PORT || 4000;
+if (!process.env.VERCEL) {
+    app.listen(PORT,()=>{
+        console.log(`server is waiting for requests on port ${PORT}!!`);
+    });
+}
+
+module.exports = app;
 
