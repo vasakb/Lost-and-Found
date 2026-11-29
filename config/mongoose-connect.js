@@ -13,21 +13,34 @@ const sanitizeMongoUri = (uri) => {
 };
 
 const mongoUri = sanitizeMongoUri(process.env.MONGO_URI) || LOCAL_MONGO_URI;
+const isProduction = process.env.NODE_ENV === 'production' || Boolean(process.env.RENDER);
 
-mongoose.connect(mongoUri, { serverSelectionTimeoutMS: 15000 })
+mongoose.set('bufferTimeoutMS', 5000);
+
+mongoose.connection.on('error', (err) => {
+    console.error('MongoDB runtime error:', err.message);
+});
+
+mongoose.connect(mongoUri, {
+    serverSelectionTimeoutMS: 5000,
+    connectTimeoutMS: 5000
+})
     .then(() => {
-        console.log('mongo-db connected to the server sucessfully');
+        console.log(`MongoDB connected successfully (host: ${mongoose.connection.host}, db: ${mongoose.connection.name})`);
     })
     .catch((err) => {
-        console.log('Atlas connection failed, falling back to local MongoDB:', err.message);
+        console.error('MongoDB connection failed:', err.message);
 
-        if (mongoUri !== LOCAL_MONGO_URI) {
-            mongoose.connect(LOCAL_MONGO_URI, { serverSelectionTimeoutMS: 3000 })
+        if (!isProduction && mongoUri !== LOCAL_MONGO_URI) {
+            mongoose.connect(LOCAL_MONGO_URI, {
+                serverSelectionTimeoutMS: 3000,
+                connectTimeoutMS: 3000
+            })
                 .then(() => {
-                    console.log('connected to local database (Lost_and_Found) successfully!');
+                    console.log('MongoDB connected to local fallback (Lost_and_Found) successfully');
                 })
                 .catch((localErr) => {
-                    console.log('local database error:', localErr.message);
+                    console.error('Local MongoDB fallback failed:', localErr.message);
                 });
         }
     });

@@ -1,5 +1,6 @@
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcrypt');
+const mongoose = require('mongoose');
 require('dotenv').config();
 const userModel = require('../models/user-model.js');
 
@@ -15,12 +16,23 @@ module.exports = async function createuser(req, res) {
         }
     }*/
 
+    // Temporary debug log (start)
+    console.log('[SIGNUP START]', {
+        email: req.body && req.body.email,
+        dbReadyState: mongoose.connection.readyState
+    });
+
     try {
+        if (mongoose.connection.readyState === 0) {
+            throw new Error("Database is not connected");
+        }
+
         //before creating the user first we have to check wether the user already exists or not
         const existingUser = await userModel.findOne({ email: req.body.email });
 
         if (existingUser) {
             req.flash("error", "user already exists!!");
+            console.log('[SIGNUP END - USER EXISTS]', req.body && req.body.email);
             return res.redirect("/createaccount");
         }
 
@@ -41,10 +53,14 @@ module.exports = async function createuser(req, res) {
         res.cookie("token", token);
 
         req.flash("sucess", "user created sucessfully!!");
+        // Temporary debug log (end)
+        console.log('[SIGNUP END - SUCCESS]', user._id.toString());
         return res.redirect("/createaccount");
     } catch (err) {
         console.error("Create user error:", err);
         req.flash("error", "Unable to create account: " + err.message);
+        // Temporary debug log (error exit)
+        console.log('[SIGNUP END - ERROR]', err.message);
         return res.redirect("/createaccount");
     }
 
