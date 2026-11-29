@@ -13,6 +13,7 @@ const usersRouter=require('./routes/usersRouter.js');
 const postRouter=require('./routes/postRouter.js');
 
 //middlewares
+app.set("trust proxy", 1);
 app.use(express.json());
 app.use(express.urlencoded({extended:true}));
 app.use(cookorParser());
@@ -32,6 +33,11 @@ app.use("/",indexRouter);
 //if req url begins with /users then-->remove the /users part and got to usersRouter.js
 app.use("/users",usersRouter);
 app.use("/posts",postRouter);
+
+app.use((err,req,res,next)=>{
+    console.error("Unhandled error:", err);
+    res.status(500).send("Something went wrong. Please try again.");
+});
 
 const PORT = process.env.PORT || 4000;
 if (!process.env.VERCEL) {

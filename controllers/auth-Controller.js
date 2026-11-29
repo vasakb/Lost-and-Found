@@ -1,23 +1,7 @@
-const express=require('express');
 const jwt=require('jsonwebtoken');
 const bcrypt=require('bcrypt');
 require("dotenv").config();
-const cookieParser=require('cookie-parser');
-const session=require('express-session');
-const flash=require('connect-flash');
 const userModel=require('../models/user-model.js');
-//const { route } = require('./indexRouter.js');
-const router=express.Router();
-
-router.use(session({
-    secret:"mysecret key",
-    resave:false,
-    saveUninitialized:false
-}));
-
-router.use(flash());
-
-router.use(cookieParser());
 
 
 module.exports=async function createuser(req,res){
